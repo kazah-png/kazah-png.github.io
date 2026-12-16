@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alejandro Pardo Puerto (kazah) — Sistemas, Bajo Nivel & Infraestructura · C / C++ / Rust</title>
+<meta name="description" content="Alejandro Pardo Puerto (kazah). Técnico en Sistemas Microinformáticos y Redes. Desarrollo de sistemas y bajo nivel: kernel x86_64, C, C++, Rust, OSDev, Windows Internals. Disponible para trabajo remoto.">
+<meta name="author" content="Alejandro Pardo Puerto">
+<link rel="canonical" href="https://kazah.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kazah.dev">
+<meta property="og:title" content="Alejandro Pardo Puerto (kazah) — Sistemas, Bajo Nivel & Infraestructura">
+<meta property="og:description" content="Kernel x86_64, C, C++, Rust, Windows Internals. Desarrollador de sistemas y bajo nivel. Disponible para trabajo remoto.">
+<meta property="og:url" content="https://kazah.dev/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://kazah.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alejandro Pardo Puerto (kazah) — Sistemas, Bajo Nivel & Infraestructura">
+<meta name="twitter:image" content="https://kazah.dev/og-image.png">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M9 12l5 4-5 4' stroke='%233fd0d0' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22' cy='12' r='1.4' fill='%235899ff'/%3E%3Ccircle cx='22' cy='20' r='1.4' fill='%235899ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d10; --card:#13161c; --card2:#161c24; --border:#1e232d; --border2:#2b313c;
+  --text:#dbe2ea; --soft:#9aa4b0; --muted:#6b7683; --dim:#4a525d;
+  --blue:#5899ff; --blue-hover:#7ab4ff; --cyan:#3fd0d0; --amber:#e3b341; --green:#38c172; --red:#e5534b;
+  --bg-soft:#0b0d10;
+  --mono:'JetBrains Mono',Consolas,Menlo,monospace; --sans:'Inter',system-ui,-apple-system,Arial,sans-serif;
+}
+:root[data-theme="light"]{ --bg:#ffffff; --bg-soft:#f3f5f9; --card:#f7f8fb; --card2:#eef1f6; --border:#e2e6ee; --border2:#c7cdd8; --text:#171c24; --soft:#414c59; --muted:#6b7685; --dim:#a2a9b4; }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 70% -10%,rgba(88,153,255,.06),transparent 60%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+.container{width:min(980px,92vw);margin:0 auto;position:relative;z-index:1}
+section{padding:72px 0}
+
+/* NAV */
+nav{position:sticky;top:0;height:60px;background:var(--bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:120}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:var(--mono);font-weight:600;font-size:1.02rem;letter-spacing:-.2px}
+.logo b{color:var(--cyan);font-weight:600}
+.nav-links{list-style:none;display:flex;gap:22px}
+.nav-links a{color:var(--soft);font-size:.88rem;transition:color .14s}
+.nav-links a:hover{color:var(--text)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{display:flex;gap:2px;border:1px solid var(--border);border-radius:6px;padding:2px}
+.lang button{font-family:var(--mono);font-size:.68rem;font-weight:600;padding:3px 8px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:4px;transition:.14s}
+.lang button.active{background:rgba(88,153,255,.16);color:var(--blue)}
+.btn-contact{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--blue);border:1px solid var(--blue);padding:7px 14px;border-radius:999px;transition:.16s;background:rgba(88,153,255,.06)}
+.btn-contact:hover{background:var(--blue);color:#0b0d10}
+.gh-icon{color:var(--soft);display:inline-flex;transition:.14s}
+.gh-icon:hover{color:var(--text)}
+.gh-icon svg{width:19px;height:19px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px}
+.burger span{width:20px;height:2px;background:var(--text);border-radius:2px}
+
+/* HERO */
+.hero{padding:92px 0 60px}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.76rem;color:var(--green);margin-bottom:22px}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.03em;line-height:1.04}
+.role{color:var(--muted);font-size:clamp(.95rem,2.4vw,1.12rem);margin-top:12px}
+.role .paren{font-family:var(--mono);font-size:.86em;color:var(--soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{font-family:var(--mono);font-size:.84rem;font-weight:600;padding:10px 18px;border-radius:8px;background:var(--blue);color:#0b0d10;transition:.16s}
+a.btn:hover{background:var(--blue-hover)}
+.btn.ghost{background:var(--card);color:var(--soft);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--text)}
+.social{display:inline-flex;gap:8px}
+.icon-btn{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;color:var(--soft);transition:.15s}
+.icon-btn:hover{color:var(--text);border-color:var(--border2)}
+.icon-btn svg{width:19px;height:19px}
+
+/* SECCIONES */
+.sec-title{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;margin-bottom:28px}
+.sec-title::after{background:var(--blue);content:"";display:block;width:44px;height:2px;background:var(--blue);margin-top:10px;border-radius:2px}
+
+/* TARJETAS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--border2)}
+.feature{grid-column:1/-1}
+.banner{position:relative;width:100%;aspect-ratio:800/320;overflow:hidden;border-bottom:1px solid var(--border);background:var(--bg-soft)}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner svg{width:100%;height:100%;display:block}
+.feature .banner{height:clamp(210px,30vw,320px)}
+.pinned{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:.64rem;font-weight:600;color:var(--amber);letter-spacing:.5px;text-transform:uppercase;background:rgba(11,13,16,.7);border:1px solid rgba(227,179,65,.4);padding:3px 9px;border-radius:5px}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+.card h3 a:hover{color:var(--blue)}
+.desc{color:var(--soft);font-size:.9rem;margin-top:8px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:var(--mono);font-size:.66rem;color:var(--cyan);background:rgba(63,208,208,.07);border:1px solid rgba(63,208,208,.2);padding:2px 8px;border-radius:5px}
+.action{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--blue);margin-top:16px}
+.action:hover{color:#7ab4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+/* notas */
+.meta{font-family:var(--mono);font-size:.68rem;color:var(--amber);display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.note h3{font-size:1rem;line-height:1.4}
+.note .excerpt{color:var(--muted);font-size:.86rem;margin-top:8px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.skill-tile{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:.15s}
+.skill-tile:hover{border-color:var(--border2);transform:translateY(-1px)}
+.tile-icon{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.tile-icon svg{width:26px;height:26px;display:block}
+.tile-name{font-family:var(--mono);font-size:.7rem;color:var(--soft);text-align:center;line-height:1.3}
+
+/* ABOUT */
+.about p{max-width:64ch;color:var(--soft);font-size:.98rem;margin-bottom:14px}
+.about p b{color:var(--text);font-weight:600}
+.mono-inline{font-family:var(--mono);font-size:.9em;color:var(--cyan)}
+.btn.cv{margin-top:8px;display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--blue);border:1px solid var(--blue);font-family:var(--mono)}
+.btn.cv:hover{background:var(--blue);color:#0b0d10}
+.btn.cv svg{width:16px;height:16px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:34px 0 46px;margin-top:10px}
+.footer-line{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center}
+.footer-line .wn{color:var(--soft);font-weight:600}
+.footer-line a{color:var(--muted)} .footer-line a:hover{color:var(--text)}
+.copy-btn{font-family:var(--mono);font-size:.74rem;background:transparent;border:1px solid var(--border);color:var(--muted);padding:4px 11px;border-radius:6px;cursor:pointer;transition:.14s}
+.copy-btn:hover{color:var(--blue);border-color:var(--blue)}
+.footer-sub{margin-top:16px;text-align:center;font-size:.74rem;color:var(--dim)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(4,6,9,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
+.modal-overlay.open{display:flex;animation:fade .16s ease}
+.modal{background:var(--card2);border:1px solid var(--border2);border-radius:8px;max-width:620px;width:100%;max-height:84vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:slide .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.modal-head{position:sticky;top:0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px 22px;background:var(--card2);border-bottom:1px solid var(--border)}
+.modal-meta{font-family:var(--mono);font-size:.68rem;color:var(--amber);margin-bottom:6px}
+.modal-title{font-size:1.05rem;font-weight:700;line-height:1.35}
+.modal-close{background:none;border:0;color:var(--muted);font-size:1.3rem;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:22px;color:var(--soft);font-size:.94rem}
+.modal-body p{margin-bottom:12px}
+.modal-body code{font-family:var(--mono);font-size:.86em;color:var(--cyan);background:rgba(63,208,208,.07);padding:1px 5px;border-radius:4px}
+.modal-body b{color:var(--text)}
+
+/* TOAST */
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);background:#10231a;color:var(--green);font-family:var(--mono);font-size:.8rem;border:1px solid rgba(56,193,114,.4);padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.26s cubic-bezier(.2,.8,.2,1);z-index:300;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:760px){
+  .nav-links{position:fixed;top:60px;left:0;right:0;flex-direction:column;gap:2px;background:rgba(11,13,16,.98);border-bottom:1px solid var(--border);padding:12px 20px 18px;display:none}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:10px 2px;font-size:.95rem;border-bottom:1px solid var(--border)}
+  .burger{display:flex}
+  .hero{padding:64px 0 44px}
+  .feature .banner{height:180px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.sub-title{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin:34px 0 -14px}
+
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:inline-flex;gap:14px;padding:8px 0;width:max-content;animation:marq 46s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.skill-pill{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:7px 15px 7px 8px;white-space:nowrap;color:var(--soft);transition:border-color .15s}
+.skill-pill:hover{border-color:var(--border2);transform:translateY(-1px)}
+.pill-ic{width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(255,255,255,.06)}
+.pill-ic svg{width:19px;height:19px;display:block}
+.skill-pill .sp{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--text)}
+.exp-list{display:flex;flex-direction:column;max-width:760px}
+.exp{border-left:1px solid var(--border);padding:0 0 26px 22px;margin-left:8px;position:relative}
+.exp::before{content:"";position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.exp h3{font-size:1.05rem;font-weight:700}
+.exp-meta{font-family:var(--mono);font-size:.76rem;color:var(--amber);display:block;margin:4px 0 8px}
+.exp-desc{color:var(--soft);font-size:.92rem;max-width:64ch}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;max-width:820px}
+.contact-item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 18px;cursor:pointer;text-align:left;transition:.15s;color:var(--text);font-family:var(--sans)}
+.contact-item:hover{border-color:var(--blue);transform:translateY(-1px)}
+.contact-item b{font-size:.98rem;font-weight:600}
+.contact-item .mono{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.contact-note{color:var(--soft);font-size:.95rem;margin-bottom:20px}
+
+/* separacion de secciones tipo pagina */
+section{position:relative}
+section+section::before, #sobre::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+/* marquee 3 filas */
+.marquee{display:flex;flex-direction:column;gap:14px}
+.mq-row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq-track{display:inline-flex;gap:12px;width:max-content;padding:6px 0}
+.mq-track.mq-a{animation:marqL 60s linear infinite}
+.mq-track.mq-b{animation:marqR 74s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes marqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+/* botones nav tema */
+.navicon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:none;border:1px solid var(--border);border-radius:8px;color:var(--soft);cursor:pointer;transition:.15s}
+.navicon:hover{color:var(--text);border-color:var(--border2)}
+.navicon svg{width:18px;height:18px}
+/* editor */
+.pref-panel{position:fixed;top:56px;right:16px;width:224px;background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.45);z-index:300;display:none}
+.pref-panel.open{display:block;animation:slide .16s ease}
+.pref-title{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.pref-group{margin-bottom:14px}
+.pref-label{font-size:.78rem;color:var(--soft);margin-bottom:8px}
+.swatch-row{display:flex;gap:8px}
+.sw{width:26px;height:26px;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.sw.active{border-color:var(--text)}
+.theme-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 12px;cursor:pointer;color:var(--text);font-size:.84rem}
+.theme-row:hover{border-color:var(--border2)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease,cubic-bezier(.2,.7,.2,1)),transform .6s var(--ease,cubic-bezier(.2,.7,.2,1));will-change:opacity,transform}
+.reveal.visible{opacity:1;transform:none}
+@media(min-width:720px){
+  .grid .card:nth-child(3n+2){transition-delay:.06s}
+  .grid .card:nth-child(3n+3){transition-delay:.12s}
+}
+
+.avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;margin:0 auto 26px;border:2px solid var(--border);box-shadow:0 0 0 6px rgba(88,153,255,.10),0 14px 34px rgba(0,0,0,.35)}
+.about{display:flex;flex-direction:column}
+.about p{text-align:left}
+</style>
+</head>
+<body>
+<nav><div class="container nav-inner">
+  <a class="logo" href="#top">kazah<b>.</b>dev</a>
+  <ul class="nav-links">
+    <li><a href="#proyectos" data-i18n="nav.p">Proyectos</a></li>
+    <li><a href="#skills" data-i18n="nav.s">Skills</a></li>
+    <li><a href="#experiencia" data-i18n="nav.e">Experiencia</a></li>
+    <li><a href="#sobre" data-i18n="nav.a">Sobre mí</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang"><button data-lang="es" class="active">ES</button><button data-lang="en">EN</button></div>
+    <button class="navicon" id="themeToggle" aria-label="Tema" title="Tema"><svg id="themeIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <button class="navicon" id="prefsBtn" aria-label="Personalizar" title="Personalizar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0 0 20h1.5a1.5 1.5 0 0 0 1.1-2.5 1.5 1.5 0 0 1 1.1-2.5H17a5 5 0 0 0 5-5C22 6.5 17.5 2 12 2zM6.5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg></button>
+    <a class="gh-icon" href="https://github.com/kazah-png" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 015.77 0C18.16 4.63 19.13 4.94 19.13 4.94c.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.24 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+    <a class="btn-contact" href="mailto:contacto@kazah.dev" data-i18n="contact">Contacto</a>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="status"><span class="dot"></span><span data-i18n="status">Disponible para trabajo 100% remoto (España / Europa)</span></div>
+    <h1>Alejandro Pardo Puerto</h1>
+    <p class="role"><span data-i18n="roleA">@kazah · Sistemas, Bajo Nivel &amp; Infraestructura</span> <span class="paren">(C / C++ / Rust)</span></p>
+    <div class="hero-actions">
+      <a class="btn" href="#proyectos" data-i18n="btnP">Ver proyectos</a>
+      <button class="btn ghost copy-email" data-i18n="emAddr">contacto@kazah.dev</button>
+      <div class="social">
+        <a class="icon-btn" href="https://github.com/kazah-png" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 015.77 0C18.16 4.63 19.13 4.94 19.13 4.94c.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.24 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/alejandro-pardo-puerto-b01011370" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="reveal" id="proyectos"><div class="container">
+  <h2 class="sec-title" data-i18n="tProj">Proyectos</h2>
+  <div class="grid">
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">nyx-os</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#5899ff" font-weight="700">kernel x86_64 · OSDev · C</text>
+<rect x="110" y="198" width="150" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.95"/>
+<text x="122" y="218" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8f9aa6" font-weight="700">boot</text>
+<line x1="185" y1="228" x2="185" y2="234" stroke="#5899ff" stroke-width="1.5" opacity="0.6"/>
+<rect x="181" y="231" width="8" height="4" rx="0" fill="#5899ff" opacity="1"/>
+<rect x="110" y="234" width="150" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.95"/>
+<text x="122" y="254" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8f9aa6" font-weight="700">scheduler</text>
+<line x1="185" y1="264" x2="185" y2="270" stroke="#5899ff" stroke-width="1.5" opacity="0.6"/>
+<rect x="181" y="267" width="8" height="4" rx="0" fill="#5899ff" opacity="1"/>
+<rect x="110" y="270" width="150" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.95"/>
+<text x="122" y="290" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8f9aa6" font-weight="700">userspace</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/nyxos-dev/nyx-os" target="_blank" rel="noopener">nyx-os</a></h3>
+    <p class="desc" data-i18n="nyx">nyx-os</p>
+    <div class="tags"><span class="tag">C</span></div>
+    <a class="action" href="https://github.com/nyxos-dev/nyx-os" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">RETSAR</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#3fd0d0" font-weight="700">multiseat Windows · C++</text>
+<rect x="80" y="154" width="110" height="80" rx="6" fill="#1b212b" stroke="#3fd0d0" stroke-width="1" opacity="0.85"/>
+<rect x="94" y="170" width="82" height="28" rx="4" fill="#14181f" opacity="1"/>
+<text x="110" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#e8eef4" font-weight="700">a</text>
+<rect x="210" y="154" width="110" height="80" rx="6" fill="#1b212b" stroke="#2a313b" stroke-width="1" opacity="0.85"/>
+<rect x="224" y="170" width="82" height="28" rx="4" fill="#14181f" opacity="1"/>
+<text x="240" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#e8eef4" font-weight="700">w</text>
+<rect x="340" y="154" width="110" height="80" rx="6" fill="#1b212b" stroke="#3fd0d0" stroke-width="1" opacity="0.85"/>
+<rect x="354" y="170" width="82" height="28" rx="4" fill="#14181f" opacity="1"/>
+<text x="370" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="16" fill="#e8eef4" font-weight="700">w</text>
+<rect x="170" y="252" width="170" height="22" rx="5" fill="#1f2a29" stroke="#3fd0d0" stroke-width="1" opacity="0.85"/>
+<text x="206" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3fd0d0" font-weight="700">HOST</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/RETSAR" target="_blank" rel="noopener">RETSAR</a></h3>
+    <p class="desc" data-i18n="retsar">RETSAR</p>
+    <div class="tags"><span class="tag">C++</span></div>
+    <a class="action" href="https://github.com/kazah-png/RETSAR" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">prometheus-60b</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#3fb950" font-weight="700">sparse MoE · C++20 / Python</text>
+<rect x="300" y="148" width="110" height="32" rx="6" fill="#1b212b" stroke="#3fb950" stroke-width="1" opacity="0.95"/>
+<text x="332" y="168" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#3fb950" font-weight="700">router</text>
+<rect x="52" y="232" width="66" height="60" rx="5" fill="#14201c" stroke="#3fb950" stroke-width="1" opacity="0.8"/>
+<text x="76" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#7ce0a4" font-weight="700">0</text>
+<line x1="355" y1="180" x2="85" y2="232" stroke="#3fb950" stroke-width="1.2" opacity="0.5"/>
+<rect x="142" y="232" width="66" height="60" rx="5" fill="#171b22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<text x="166" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">1</text>
+<rect x="232" y="232" width="66" height="60" rx="5" fill="#14201c" stroke="#3fb950" stroke-width="1" opacity="0.8"/>
+<text x="256" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#7ce0a4" font-weight="700">2</text>
+<line x1="355" y1="180" x2="265" y2="232" stroke="#3fb950" stroke-width="1.2" opacity="0.5"/>
+<rect x="322" y="232" width="66" height="60" rx="5" fill="#171b22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<text x="346" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">3</text>
+<rect x="412" y="232" width="66" height="60" rx="5" fill="#171b22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<text x="436" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">4</text>
+<rect x="502" y="232" width="66" height="60" rx="5" fill="#14201c" stroke="#3fb950" stroke-width="1" opacity="0.8"/>
+<text x="526" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#7ce0a4" font-weight="700">5</text>
+<line x1="355" y1="180" x2="535" y2="232" stroke="#3fb950" stroke-width="1.2" opacity="0.5"/>
+<rect x="592" y="232" width="66" height="60" rx="5" fill="#171b22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<text x="616" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">6</text>
+<rect x="682" y="232" width="66" height="60" rx="5" fill="#171b22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<text x="706" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">7</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/prometheus-60b" target="_blank" rel="noopener">prometheus-60b</a></h3>
+    <p class="desc" data-i18n="prom">prometheus-60b</p>
+    <div class="tags"><span class="tag">C++20 · Python</span></div>
+    <a class="action" href="https://github.com/kazah-png/prometheus-60b" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">xpider</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#3fd0d0" font-weight="700">x86-64 / PE runtime · Python</text>
+<text x="36" y="167" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00000</text>
+<rect x="110" y="158" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="169" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">00</text>
+<rect x="180" y="158" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="192" y="169" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">11</text>
+<rect x="250" y="158" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="169" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">22</text>
+<text x="36" y="187" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00200</text>
+<rect x="110" y="178" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">1F</text>
+<rect x="180" y="178" width="58" height="16" rx="4" fill="#161a22" stroke="#3fd0d0" stroke-width="1" opacity="0.95"/>
+<text x="192" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#3fd0d0" font-weight="700">30</text>
+<rect x="250" y="178" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="189" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">41</text>
+<text x="36" y="207" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00400</text>
+<rect x="110" y="198" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="209" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">3E</text>
+<rect x="180" y="198" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="192" y="209" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">4F</text>
+<rect x="250" y="198" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="209" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">60</text>
+<text x="36" y="227" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00600</text>
+<rect x="110" y="218" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="229" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">5D</text>
+<rect x="180" y="218" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="192" y="229" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">6E</text>
+<rect x="250" y="218" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="229" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">7F</text>
+<text x="36" y="247" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00800</text>
+<rect x="110" y="238" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="249" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">7C</text>
+<rect x="180" y="238" width="58" height="16" rx="4" fill="#161a22" stroke="#3fd0d0" stroke-width="1" opacity="0.95"/>
+<text x="192" y="249" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#3fd0d0" font-weight="700">8D</text>
+<rect x="250" y="238" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="249" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">9E</text>
+<text x="36" y="267" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00A00</text>
+<rect x="110" y="258" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="269" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">9B</text>
+<rect x="180" y="258" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="192" y="269" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">AC</text>
+<rect x="250" y="258" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="269" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">BD</text>
+<text x="36" y="287" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#3a414a" font-weight="700">00C00</text>
+<rect x="110" y="278" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="122" y="289" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">BA</text>
+<rect x="180" y="278" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="192" y="289" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">CB</text>
+<rect x="250" y="278" width="58" height="16" rx="4" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.65"/>
+<text x="262" y="289" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">DC</text>
+<rect x="700" y="244" width="58" height="18" rx="4" fill="#151a22" stroke="#3fd0d0" stroke-width="1" opacity="0.8"/>
+<text x="712" y="256" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#3fd0d0" font-weight="700">exec</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/xpider" target="_blank" rel="noopener">xpider</a></h3>
+    <p class="desc" data-i18n="xpider">xpider</p>
+    <div class="tags"><span class="tag">Python</span></div>
+    <a class="action" href="https://github.com/kazah-png/xpider" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">athanor</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#bc8cff" font-weight="700">Lean 4 · Rust</text>
+<rect x="300" y="166" width="180" height="26" rx="6" fill="#1b212b" stroke="#bc8cff" stroke-width="1" opacity="0.95"/>
+<text x="322" y="184" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#bc8cff" font-weight="700">theorem</text>
+<rect x="300" y="208" width="180" height="22" rx="5" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.75"/>
+<text x="312" y="223" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">H</text>
+<rect x="300" y="238" width="180" height="22" rx="5" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.75"/>
+<text x="312" y="253" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">IH</text>
+<line x1="390" y1="166" x2="390" y2="208" stroke="#3a414a" stroke-width="1" opacity="0.5"/>
+<rect x="334" y="286" width="112" height="18" rx="9" fill="#0f2417" stroke="#3fb950" stroke-width="1" opacity="0.95"/>
+<text x="360" y="300" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#7ce0a4" font-weight="700">QED</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/athanor" target="_blank" rel="noopener">athanor</a></h3>
+    <p class="desc" data-i18n="athanor">athanor</p>
+    <div class="tags"><span class="tag">Rust</span></div>
+    <a class="action" href="https://github.com/kazah-png/athanor" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">sigma-infinity</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#7ca6ff" font-weight="700">Agda · formal verification</text>
+<rect x="300" y="166" width="180" height="26" rx="6" fill="#1b212b" stroke="#7ca6ff" stroke-width="1" opacity="0.95"/>
+<text x="322" y="184" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#7ca6ff" font-weight="700">theorem</text>
+<rect x="300" y="208" width="180" height="22" rx="5" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.75"/>
+<text x="312" y="223" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">H</text>
+<rect x="300" y="238" width="180" height="22" rx="5" fill="#161a22" stroke="#2a313b" stroke-width="1" opacity="0.75"/>
+<text x="312" y="253" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#8f9aa6" font-weight="700">IH</text>
+<line x1="390" y1="166" x2="390" y2="208" stroke="#3a414a" stroke-width="1" opacity="0.5"/>
+<rect x="334" y="286" width="112" height="18" rx="9" fill="#0f2417" stroke="#3fb950" stroke-width="1" opacity="0.95"/>
+<text x="360" y="300" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#7ce0a4" font-weight="700">QED</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/sigma-infinity" target="_blank" rel="noopener">sigma-infinity</a></h3>
+    <p class="desc" data-i18n="sigma">sigma-infinity</p>
+    <div class="tags"><span class="tag">Agda</span></div>
+    <a class="action" href="https://github.com/kazah-png/sigma-infinity" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">rubiks-abyss</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#58a6ff" font-weight="700">group theory · C++</text>
+<rect x="220" y="130" width="42" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<rect x="270" y="130" width="42" height="30" rx="5" fill="#151a22" stroke="#58a6ff" stroke-width="1" opacity="0.8"/>
+<rect x="320" y="130" width="42" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<rect x="220" y="170" width="42" height="30" rx="5" fill="#151a22" stroke="#58a6ff" stroke-width="1" opacity="0.8"/>
+<rect x="270" y="170" width="42" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<rect x="320" y="170" width="42" height="30" rx="5" fill="#151a22" stroke="#58a6ff" stroke-width="1" opacity="0.8"/>
+<rect x="220" y="210" width="42" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+<rect x="270" y="210" width="42" height="30" rx="5" fill="#151a22" stroke="#58a6ff" stroke-width="1" opacity="0.8"/>
+<rect x="320" y="210" width="42" height="30" rx="5" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.8"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/rubiks-abyss" target="_blank" rel="noopener">rubiks-abyss</a></h3>
+    <p class="desc" data-i18n="rubiks">rubiks-abyss</p>
+    <div class="tags"><span class="tag">C++</span></div>
+    <a class="action" href="https://github.com/kazah-png/rubiks-abyss" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">lattice-stark</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#e8c07a" font-weight="700">post-quantum crypto · Rust</text>
+<rect x="90" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="132" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="174" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="216" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="258" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="300" y="120" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="90" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="132" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="174" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="216" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="258" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="300" y="150" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="90" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="132" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="174" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="216" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="258" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="300" y="180" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="90" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="132" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="174" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="216" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#e8c07a" stroke-width="1" opacity="0.7"/>
+<rect x="258" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+<rect x="300" y="210" width="34" height="22" rx="4" fill="#151a22" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/lattice-stark" target="_blank" rel="noopener">lattice-stark</a></h3>
+    <p class="desc" data-i18n="lattice">lattice-stark</p>
+    <div class="tags"><span class="tag">Rust</span></div>
+    <a class="action" href="https://github.com/kazah-png/lattice-stark" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">resonance-fdtd</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#3fd0d0" font-weight="700">FDTD acoustics · C++</text>
+<rect x="70" y="218" width="18" height="34" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="98" y="166" width="18" height="86" rx="3" fill="#14322f" opacity="1"/>
+<rect x="126" y="136" width="18" height="116" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="154" y="139" width="18" height="113" rx="3" fill="#14322f" opacity="1"/>
+<rect x="182" y="174" width="18" height="78" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="210" y="209" width="18" height="43" rx="3" fill="#14322f" opacity="1"/>
+<rect x="238" y="159" width="18" height="93" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="266" y="134" width="18" height="118" rx="3" fill="#14322f" opacity="1"/>
+<rect x="294" y="143" width="18" height="109" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="322" y="182" width="18" height="70" rx="3" fill="#14322f" opacity="1"/>
+<rect x="350" y="200" width="18" height="52" rx="3" fill="#3fd0d0" opacity="1"/>
+<rect x="378" y="153" width="18" height="99" rx="3" fill="#14322f" opacity="1"/>
+<line x1="70" y1="252" x2="396" y2="252" stroke="#2a313b" stroke-width="1" opacity="0.7"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/resonance-fdtd" target="_blank" rel="noopener">resonance-fdtd</a></h3>
+    <p class="desc" data-i18n="resonance">resonance-fdtd</p>
+    <div class="tags"><span class="tag">C++</span></div>
+    <a class="action" href="https://github.com/kazah-png/resonance-fdtd" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">HELIOS-RT</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#e8c07a" font-weight="700">path tracer · Rust</text>
+<rect x="600" y="110" width="110" height="120" rx="6" fill="#161a22" stroke="#e8c07a" stroke-width="1" opacity="0.95"/>
+<line x1="70" y1="60" x2="600" y2="110" stroke="#e8c07a" stroke-width="1" opacity="0.4"/>
+<line x1="140" y1="82" x2="614" y2="110" stroke="#e8c07a" stroke-width="1" opacity="0.4"/>
+<line x1="210" y1="60" x2="628" y2="110" stroke="#e8c07a" stroke-width="1" opacity="0.4"/>
+<line x1="280" y1="82" x2="642" y2="110" stroke="#e8c07a" stroke-width="1" opacity="0.4"/>
+<line x1="350" y1="60" x2="656" y2="110" stroke="#e8c07a" stroke-width="1" opacity="0.4"/>
+<circle cx="656" cy="220" r="6" fill="#e8c07a" opacity="1"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/HELIOS-RT" target="_blank" rel="noopener">HELIOS-RT</a></h3>
+    <p class="desc" data-i18n="helios">HELIOS-RT</p>
+    <div class="tags"><span class="tag">Rust</span></div>
+    <a class="action" href="https://github.com/kazah-png/HELIOS-RT" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">kinetix-slam</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#b8a3e0" font-weight="700">SLAM / MPC · Julia</text>
+<circle cx="120" cy="190" r="9" fill="#b8a3e0" opacity="0.85"/>
+<line x1="120" y1="190" x2="270" y2="150" stroke="#b8a3e0" stroke-width="2" opacity="0.55"/>
+<circle cx="270" cy="150" r="9" fill="#b8a3e0" opacity="0.85"/>
+<line x1="270" y1="150" x2="430" y2="200" stroke="#b8a3e0" stroke-width="2" opacity="0.55"/>
+<circle cx="430" cy="200" r="9" fill="#b8a3e0" opacity="0.85"/>
+<line x1="430" y1="200" x2="560" y2="150" stroke="#b8a3e0" stroke-width="2" opacity="0.55"/>
+<circle cx="560" cy="150" r="9" fill="#b8a3e0" opacity="0.85"/>
+<line x1="120" y1="190" x2="560" y2="150" stroke="#3fb950" stroke-width="1.6" opacity="0.5"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/kinetix-slam" target="_blank" rel="noopener">kinetix-slam</a></h3>
+    <p class="desc" data-i18n="kinetix">kinetix-slam</p>
+    <div class="tags"><span class="tag">Julia</span></div>
+    <a class="action" href="https://github.com/kazah-png/kinetix-slam" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">beam-bft</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#b087d8" font-weight="700">BFT consensus · Elixir</text>
+<line x1="400.0" y1="130.0" x2="476.0845213036123" y2="185.27864045000422" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="400.0" y1="130.0" x2="447.02282018339787" y2="274.7213595499958" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="400.0" y1="130.0" x2="352.9771798166022" y2="274.7213595499958" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="400.0" y1="130.0" x2="323.9154786963877" y2="185.27864045000422" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<circle cx="400.0" cy="130.0" r="20" fill="#161a22" opacity="0.0"/>
+<circle cx="400.0" cy="130.0" r="20" stroke="#b087d8" stroke-width="2" fill="none"/>
+<circle cx="400.0" cy="130.0" r="5" fill="#b087d8" opacity="1"/>
+<line x1="476.0845213036123" y1="185.27864045000422" x2="447.02282018339787" y2="274.7213595499958" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="476.0845213036123" y1="185.27864045000422" x2="352.9771798166022" y2="274.7213595499958" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="476.0845213036123" y1="185.27864045000422" x2="323.9154786963877" y2="185.27864045000422" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<circle cx="476.0845213036123" cy="185.27864045000422" r="20" fill="#161a22" opacity="0.0"/>
+<circle cx="476.0845213036123" cy="185.27864045000422" r="20" stroke="#b087d8" stroke-width="2" fill="none"/>
+<circle cx="476.0845213036123" cy="185.27864045000422" r="5" fill="#b087d8" opacity="1"/>
+<line x1="447.02282018339787" y1="274.7213595499958" x2="352.9771798166022" y2="274.7213595499958" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<line x1="447.02282018339787" y1="274.7213595499958" x2="323.9154786963877" y2="185.27864045000422" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<circle cx="447.02282018339787" cy="274.7213595499958" r="20" fill="#161a22" opacity="0.0"/>
+<circle cx="447.02282018339787" cy="274.7213595499958" r="20" stroke="#b087d8" stroke-width="2" fill="none"/>
+<circle cx="447.02282018339787" cy="274.7213595499958" r="5" fill="#b087d8" opacity="1"/>
+<line x1="352.9771798166022" y1="274.7213595499958" x2="323.9154786963877" y2="185.27864045000422" stroke="#3a414a" stroke-width="1" opacity="0.35"/>
+<circle cx="352.9771798166022" cy="274.7213595499958" r="20" fill="#161a22" opacity="0.0"/>
+<circle cx="352.9771798166022" cy="274.7213595499958" r="20" stroke="#b087d8" stroke-width="2" fill="none"/>
+<circle cx="352.9771798166022" cy="274.7213595499958" r="5" fill="#b087d8" opacity="1"/>
+<circle cx="323.9154786963877" cy="185.27864045000422" r="20" fill="#161a22" opacity="0.0"/>
+<circle cx="323.9154786963877" cy="185.27864045000422" r="20" stroke="#b087d8" stroke-width="2" fill="none"/>
+<circle cx="323.9154786963877" cy="185.27864045000422" r="5" fill="#b087d8" opacity="1"/>
+<circle cx="400" cy="210" r="6" fill="#3fb950" opacity="1"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/beam-bft" target="_blank" rel="noopener">beam-bft</a></h3>
+    <p class="desc" data-i18n="beam">beam-bft</p>
+    <div class="tags"><span class="tag">Elixir</span></div>
+    <a class="action" href="https://github.com/kazah-png/beam-bft" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">foldx-md</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#7fbf7f" font-weight="700">mol. dynamics · Rust</text>
+<circle cx="486.21023553303064" cy="185.0" r="13" fill="#7fbf7f" opacity="0.85"/>
+<circle cx="486.21023553303064" cy="235.0" r="13" fill="#7ce0a4" opacity="0.85"/>
+<circle cx="410.0" cy="260.0" r="13" fill="#7fbf7f" opacity="0.85"/>
+<circle cx="333.78976446696936" cy="235.0" r="13" fill="#7ce0a4" opacity="0.85"/>
+<circle cx="333.7897644669694" cy="185.0" r="13" fill="#7fbf7f" opacity="0.85"/>
+<circle cx="410.0" cy="160.0" r="13" fill="#7ce0a4" opacity="0.85"/>
+<line x1="486.21023553303064" y1="185.0" x2="486.21023553303064" y2="235.0" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+<line x1="486.21023553303064" y1="235.0" x2="410.0" y2="260.0" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+<line x1="410.0" y1="260.0" x2="333.78976446696936" y2="235.0" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+<line x1="333.78976446696936" y1="235.0" x2="333.7897644669694" y2="185.0" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+<line x1="333.7897644669694" y1="185.0" x2="410.0" y2="160.0" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+<line x1="410.0" y1="160.0" x2="486.2102355330306" y2="184.99999999999997" stroke="#7fbf7f" stroke-width="1.8" opacity="0.6"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/foldx-md" target="_blank" rel="noopener">foldx-md</a></h3>
+    <p class="desc" data-i18n="foldx">foldx-md</p>
+    <div class="tags"><span class="tag">Rust</span></div>
+    <a class="action" href="https://github.com/kazah-png/foldx-md" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">aegis-vmm</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#5899ff" font-weight="700">Type-1 hypervisor · C</text>
+<circle cx="330" cy="180" r="40" fill="none" stroke="#5899ff" stroke-width="2" opacity="0.9"/>
+<circle cx="330" cy="180" r="82" fill="none" stroke="#3fb950" stroke-width="2" opacity="0.4"/>
+<circle cx="330" cy="180" r="124" fill="none" stroke="#3a414a" stroke-width="2" opacity="0.4"/>
+<circle cx="330" cy="180" r="166" fill="none" stroke="#2a313b" stroke-width="2" opacity="0.4"/>
+<circle cx="330" cy="180" r="7" fill="#5899ff" opacity="1"/>
+<rect x="520" y="150" width="96" height="16" rx="4" fill="#1c2129" stroke="#5899ff" stroke-width="1" opacity="0.7"/>
+<text x="530" y="162" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">ring 1</text>
+<line x1="424" y1="180" x2="520" y2="168" stroke="#2a313b" stroke-width="1" opacity="0.5"/>
+<rect x="520" y="192" width="96" height="16" rx="4" fill="#1c2129" stroke="#5899ff" stroke-width="1" opacity="0.7"/>
+<text x="530" y="162" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">ring 2</text>
+<line x1="424" y1="180" x2="520" y2="210" stroke="#2a313b" stroke-width="1" opacity="0.5"/>
+<rect x="520" y="234" width="96" height="16" rx="4" fill="#1c2129" stroke="#5899ff" stroke-width="1" opacity="0.7"/>
+<text x="530" y="162" font-family="'JetBrains Mono',Consolas,monospace" font-size="8" fill="#8f9aa6" font-weight="700">ring 3</text>
+<line x1="424" y1="180" x2="520" y2="252" stroke="#2a313b" stroke-width="1" opacity="0.5"/>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/aegis-vmm" target="_blank" rel="noopener">aegis-vmm</a></h3>
+    <p class="desc" data-i18n="aegis">aegis-vmm</p>
+    <div class="tags"><span class="tag">C</span></div>
+    <a class="action" href="https://github.com/kazah-png/aegis-vmm" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+<article class="card reveal">
+  <div class="banner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519" opacity="1"/>
+<text x="36" y="48" font-family="'JetBrains Mono',Consolas,monospace" font-size="23" fill="#e8eef4" font-weight="700">RedSquad</text>
+<text x="36" y="68" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#5fd8b8" font-weight="700">red-team agents · Go</text>
+<rect x="70" y="168" width="80" height="44" rx="6" fill="#161a22" stroke="#5fd8b8" stroke-width="1" opacity="0.8"/>
+<circle cx="88" cy="190" r="7" fill="#5fd8b8" opacity="1"/>
+<text x="103" y="195" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8f9aa6" font-weight="700">a0</text>
+<line x1="150" y1="190" x2="200" y2="190" stroke="#3a414a" stroke-width="1.8" opacity="0.6"/>
+<rect x="200" y="168" width="80" height="44" rx="6" fill="#161a22" stroke="#5fd8b8" stroke-width="1" opacity="0.8"/>
+<circle cx="218" cy="190" r="7" fill="#5fd8b8" opacity="1"/>
+<text x="233" y="195" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8f9aa6" font-weight="700">a1</text>
+<line x1="280" y1="190" x2="330" y2="190" stroke="#3a414a" stroke-width="1.8" opacity="0.6"/>
+<rect x="330" y="168" width="80" height="44" rx="6" fill="#161a22" stroke="#5fd8b8" stroke-width="1" opacity="0.8"/>
+<circle cx="348" cy="190" r="7" fill="#5fd8b8" opacity="1"/>
+<text x="363" y="195" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8f9aa6" font-weight="700">a2</text>
+<line x1="410" y1="190" x2="460" y2="190" stroke="#3a414a" stroke-width="1.8" opacity="0.6"/>
+<rect x="460" y="168" width="80" height="44" rx="6" fill="#161a22" stroke="#5fd8b8" stroke-width="1" opacity="0.8"/>
+<circle cx="478" cy="190" r="7" fill="#5fd8b8" opacity="1"/>
+<text x="493" y="195" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8f9aa6" font-weight="700">a3</text>
+<line x1="540" y1="190" x2="590" y2="190" stroke="#3a414a" stroke-width="1.8" opacity="0.6"/>
+<rect x="590" y="168" width="80" height="44" rx="6" fill="#161a22" stroke="#5fd8b8" stroke-width="1" opacity="0.8"/>
+<circle cx="608" cy="190" r="7" fill="#5fd8b8" opacity="1"/>
+<text x="623" y="195" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8f9aa6" font-weight="700">a4</text>
+</svg></div>
+  <div class="card-body">
+    <h3><a href="https://github.com/kazah-png/RedSquad" target="_blank" rel="noopener">RedSquad</a></h3>
+    <p class="desc" data-i18n="redsquad">RedSquad</p>
+    <div class="tags"><span class="tag">Go</span></div>
+    <a class="action" href="https://github.com/kazah-png/RedSquad" target="_blank" rel="noopener" data-i18n="code">Ver código</a>
+  </div>
+</article>
+  </div>
+</div></section>
+
+<section class="reveal" id="skills"><div class="container">
+  <h2 class="sec-title" data-i18n="tSkills">Skills</h2>
+  <div class="marquee">
+<div class="mq-row"><div class="mq-track mq-a">
+    <span class="skill-pill" title="C"><span class="pill-ic" style="--c:#649ad2;background:color-mix(in srgb,#649ad2 16%,transparent);color:#649ad2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></svg></span><span class="sp">C</span></span>
+<span class="skill-pill" title="C++"><span class="pill-ic" style="--c:#00599c;background:color-mix(in srgb,#00599c 16%,transparent);color:#00599c"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg></span><span class="sp">C++</span></span>
+<span class="skill-pill" title="Rust"><span class="pill-ic" style="--c:#e8c07a;background:color-mix(in srgb,#e8c07a 16%,transparent);color:#e8c07a"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/></svg></span><span class="sp">Rust</span></span>
+<span class="skill-pill" title="Assembly"><span class="pill-ic" style="--c:#8fa1b8;background:color-mix(in srgb,#8fa1b8 16%,transparent);color:#8fa1b8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zm1 3v2h10V6H7zm0 4v2h10v-2H7zm0 4v2h10v-2H7zm0 4v2h3v-2H7zm5 0v2h5v-2h-5z"/></svg></span><span class="sp">Assembly</span></span>
+<span class="skill-pill" title="Python"><span class="pill-ic" style="--c:#4B8BBE;background:color-mix(in srgb,#4B8BBE 16%,transparent);color:#4B8BBE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="sp">Python</span></span>
+<span class="skill-pill" title="C#"><span class="pill-ic" style="--c:#a179dc;background:color-mix(in srgb,#a179dc 16%,transparent);color:#a179dc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg></span><span class="sp">C#</span></span>
+<span class="skill-pill" title="Linux"><span class="pill-ic" style="--c:#e2a13f;background:color-mix(in srgb,#e2a13f 16%,transparent);color:#e2a13f"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg></span><span class="sp">Linux</span></span>
+<span class="skill-pill" title="Windows"><span class="pill-ic" style="--c:#2f9bd8;background:color-mix(in srgb,#2f9bd8 16%,transparent);color:#2f9bd8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg></span><span class="sp">Windows</span></span>
+<span class="skill-pill" title="Git"><span class="pill-ic" style="--c:#e85d47;background:color-mix(in srgb,#e85d47 16%,transparent);color:#e85d47"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg></span><span class="sp">Git</span></span>
+<span class="skill-pill" title="GCC/Clang"><span class="pill-ic" style="--c:#5da8ff;background:color-mix(in srgb,#5da8ff 16%,transparent);color:#5da8ff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4.5L12 12 4 19.5 5.5 21 15 12 5.5 3zM19 3h3v18h-3zM8.5 3 18 12 8.5 21 7 19.5 15.5 12 7 4.5z"/></svg></span><span class="sp">GCC/Clang</span></span>
+<span class="skill-pill" title="GDB"><span class="pill-ic" style="--c:#e5534b;background:color-mix(in srgb,#e5534b 16%,transparent);color:#e5534b"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-2.2 0-4 1.8-4 4v.5c-.6.2-1 .8-1 1.5H6v2a3 3 0 003 3h.2c.2.9.6 1.7 1.2 2.4L8 20l1.4 1.4 3.3-3.3.3-.1.3.1 3.3 3.3L18 20l-2.4-2.4c.5-.7.9-1.5 1.1-2.4H17a3 3 0 003-3v-2h-1c0-.7-.4-1.3-1-1.5V8c0-2.2-1.8-4-4-4h-2zM9 8.5c0-1.7 1.3-3 3-3s3 1.3 3 3V15c-.4.1-.9.1-1.3 0-.5-.1-1-.4-1.7-.4s-1.2.3-1.7.4c-.4.1-.9.1-1.3 0V8.5zM12 9c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1z"/></svg></span><span class="sp">GDB</span></span>
+    <span class="skill-pill" title="C"><span class="pill-ic" style="--c:#649ad2;background:color-mix(in srgb,#649ad2 16%,transparent);color:#649ad2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></svg></span><span class="sp">C</span></span>
+<span class="skill-pill" title="C++"><span class="pill-ic" style="--c:#00599c;background:color-mix(in srgb,#00599c 16%,transparent);color:#00599c"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></svg></span><span class="sp">C++</span></span>
+<span class="skill-pill" title="Rust"><span class="pill-ic" style="--c:#e8c07a;background:color-mix(in srgb,#e8c07a 16%,transparent);color:#e8c07a"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/></svg></span><span class="sp">Rust</span></span>
+<span class="skill-pill" title="Assembly"><span class="pill-ic" style="--c:#8fa1b8;background:color-mix(in srgb,#8fa1b8 16%,transparent);color:#8fa1b8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1zm1 3v2h10V6H7zm0 4v2h10v-2H7zm0 4v2h10v-2H7zm0 4v2h3v-2H7zm5 0v2h5v-2h-5z"/></svg></span><span class="sp">Assembly</span></span>
+<span class="skill-pill" title="Python"><span class="pill-ic" style="--c:#4B8BBE;background:color-mix(in srgb,#4B8BBE 16%,transparent);color:#4B8BBE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="sp">Python</span></span>
+<span class="skill-pill" title="C#"><span class="pill-ic" style="--c:#a179dc;background:color-mix(in srgb,#a179dc 16%,transparent);color:#a179dc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg></span><span class="sp">C#</span></span>
+<span class="skill-pill" title="Linux"><span class="pill-ic" style="--c:#e2a13f;background:color-mix(in srgb,#e2a13f 16%,transparent);color:#e2a13f"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg></span><span class="sp">Linux</span></span>
+<span class="skill-pill" title="Windows"><span class="pill-ic" style="--c:#2f9bd8;background:color-mix(in srgb,#2f9bd8 16%,transparent);color:#2f9bd8"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg></span><span class="sp">Windows</span></span>
+<span class="skill-pill" title="Git"><span class="pill-ic" style="--c:#e85d47;background:color-mix(in srgb,#e85d47 16%,transparent);color:#e85d47"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg></span><span class="sp">Git</span></span>
+<span class="skill-pill" title="GCC/Clang"><span class="pill-ic" style="--c:#5da8ff;background:color-mix(in srgb,#5da8ff 16%,transparent);color:#5da8ff"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4.5L12 12 4 19.5 5.5 21 15 12 5.5 3zM19 3h3v18h-3zM8.5 3 18 12 8.5 21 7 19.5 15.5 12 7 4.5z"/></svg></span><span class="sp">GCC/Clang</span></span>
+<span class="skill-pill" title="GDB"><span class="pill-ic" style="--c:#e5534b;background:color-mix(in srgb,#e5534b 16%,transparent);color:#e5534b"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4c-2.2 0-4 1.8-4 4v.5c-.6.2-1 .8-1 1.5H6v2a3 3 0 003 3h.2c.2.9.6 1.7 1.2 2.4L8 20l1.4 1.4 3.3-3.3.3-.1.3.1 3.3 3.3L18 20l-2.4-2.4c.5-.7.9-1.5 1.1-2.4H17a3 3 0 003-3v-2h-1c0-.7-.4-1.3-1-1.5V8c0-2.2-1.8-4-4-4h-2zM9 8.5c0-1.7 1.3-3 3-3s3 1.3 3 3V15c-.4.1-.9.1-1.3 0-.5-.1-1-.4-1.7-.4s-1.2.3-1.7.4c-.4.1-.9.1-1.3 0V8.5zM12 9c-.6 0-1 .4-1 1s.4 1 1 1 1-.4 1-1-.4-1-1-1z"/></svg></span><span class="sp">GDB</span></span>
+    </div></div>
+<div class="mq-row"><div class="mq-track mq-b">
+    <span class="skill-pill" title="QEMU"><span class="pill-ic" style="--c:#8b7cf6;background:color-mix(in srgb,#8b7cf6 16%,transparent);color:#8b7cf6"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14a1 1 0 011 1v9a1 1 0 01-1 1h-4l2 3h-2.6l-1-1.5h-.8l-1 1.5H9l2-3H5a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v7h12V6H6zm3 1.5l4.5 2.5L9 12.5z"/></svg></span><span class="sp">QEMU</span></span>
+<span class="skill-pill" title="Vim"><span class="pill-ic" style="--c:#3fb950;background:color-mix(in srgb,#3fb950 16%,transparent);color:#3fb950"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 11.986h-.027l-4.318-4.318 4.303-4.414V1.461l-.649-.648h-8.198l-.66.605v1.045L12.015.027V0L12 .014 11.986 0v.027l-1.29 1.291-.538-.539H2.035l-.638.692v1.885l.616.616h.72v5.31L.027 11.987H0L.014 12 0 12.014h.027l2.706 2.706v6.467l.907.523h2.322l1.857-1.904 4.166 4.166V24l.015-.014.014.014v-.028l2.51-2.509h.485c.111 0 .211-.07.25-.179l.146-.426c.028-.084.012-.172-.037-.239l1.462-1.462-.612 1.962c-.043.141.036.289.177.332.025.008.052.012.078.012h1.824c.106-.001.201-.064.243-.163l.165-.394c.025-.065.024-.138-.004-.203-.027-.065-.08-.116-.146-.142-.029-.012-.062-.019-.097-.02h-.075l.84-2.644h1.232l-1.016 3.221c-.043.141.036.289.176.332.025.008.052.012.079.012h2.002c.11 0 .207-.066.248-.17l.164-.428c.051-.138-.021-.29-.158-.341-.029-.011-.06-.017-.091-.017h-.145l1.131-3.673c.027-.082.012-.173-.039-.24l-.375-.504-.003-.005c-.051-.064-.127-.102-.209-.102h-1.436c-.071 0-.141.03-.19.081l-.4.439h-.624l-.042-.046 4.445-4.445H24L23.986 12l.014-.014zM9.838 21.139l1.579-4.509h-.501l.297-.304h1.659l-1.563 4.555h.623l-.079.258H9.838zm3.695-7.516l.15.151-.269.922-.225.226h-.969l-.181-.181.311-.871.288-.247h.895zM5.59 20.829H3.877l-.262-.15V3.091H2.379l-.1-.1V1.815l.143-.154h7.371l.213.214v1.108l-.142.173H8.785v8.688l8.807-8.688h-2.086l-.175-.188V1.805l.121-.111h7.49l.132.133v1.07L12.979 13.25h-.373c-.015-.001-.028 0-.042.001l-.02.003c-.045.01-.086.03-.119.06l-.343.295-.004.003c-.033.031-.059.069-.073.111l-.296.83-6.119 6.276zm14.768-3.952l.474-.519h1.334l.309.415-1.265 4.107h.493l-.08.209H19.84l1.124-3.564h-2.015l-1.077 3.391h.424l-.073.174h-1.605l1.107-3.548h-2.096l-1.062 3.339h.436l-.072.209H13.27l1.514-4.46H14.198l.091-.271h1.65l.519.537h.906l.491-.554h1.061l.489.535h.953z"/></svg></span><span class="sp">Vim</span></span>
+<span class="skill-pill" title="Go"><span class="pill-ic" style="--c:#5dd0e0;background:color-mix(in srgb,#5dd0e0 16%,transparent);color:#5dd0e0"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></svg></span><span class="sp">Go</span></span>
+<span class="skill-pill" title="Julia"><span class="pill-ic" style="--c:#8a7ab5;background:color-mix(in srgb,#8a7ab5 16%,transparent);color:#8a7ab5"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M11.138 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zm6.431-11.138a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zM24 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0z"/></svg></span><span class="sp">Julia</span></span>
+<span class="skill-pill" title="Elixir"><span class="pill-ic" style="--c:#8a5bb0;background:color-mix(in srgb,#8a5bb0 16%,transparent);color:#8a5bb0"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M19.793 16.575c0 3.752-2.927 7.426-7.743 7.426-5.249 0-7.843-3.71-7.843-8.29 0-5.21 3.892-12.952 8-15.647a.397.397 0 0 1 .61.371 9.716 9.716 0 0 0 1.694 6.518c.522.795 1.092 1.478 1.763 2.352.94 1.227 1.637 1.906 2.644 3.842l.015.028a7.107 7.107 0 0 1 .86 3.4z"/></svg></span><span class="sp">Elixir</span></span>
+<span class="skill-pill" title="TypeScript"><span class="pill-ic" style="--c:#3178c6;background:color-mix(in srgb,#3178c6 16%,transparent);color:#3178c6"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg></span><span class="sp">TypeScript</span></span>
+<span class="skill-pill" title="Bash"><span class="pill-ic" style="--c:#4eaa25;background:color-mix(in srgb,#4eaa25 16%,transparent);color:#4eaa25"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></svg></span><span class="sp">Bash</span></span>
+<span class="skill-pill" title="CMake"><span class="pill-ic" style="--c:#3aa7c9;background:color-mix(in srgb,#3aa7c9 16%,transparent);color:#3aa7c9"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"/></svg></span><span class="sp">CMake</span></span>
+<span class="skill-pill" title="Docker"><span class="pill-ic" style="--c:#2496ed;background:color-mix(in srgb,#2496ed 16%,transparent);color:#2496ed"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg></span><span class="sp">Docker</span></span>
+<span class="skill-pill" title="Zig"><span class="pill-ic" style="--c:#e7a84b;background:color-mix(in srgb,#e7a84b 16%,transparent);color:#e7a84b"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></svg></span><span class="sp">Zig</span></span>
+
+    <span class="skill-pill" title="QEMU"><span class="pill-ic" style="--c:#8b7cf6;background:color-mix(in srgb,#8b7cf6 16%,transparent);color:#8b7cf6"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14a1 1 0 011 1v9a1 1 0 01-1 1h-4l2 3h-2.6l-1-1.5h-.8l-1 1.5H9l2-3H5a1 1 0 01-1-1V5a1 1 0 011-1zm1 2v7h12V6H6zm3 1.5l4.5 2.5L9 12.5z"/></svg></span><span class="sp">QEMU</span></span>
+<span class="skill-pill" title="Vim"><span class="pill-ic" style="--c:#3fb950;background:color-mix(in srgb,#3fb950 16%,transparent);color:#3fb950"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 11.986h-.027l-4.318-4.318 4.303-4.414V1.461l-.649-.648h-8.198l-.66.605v1.045L12.015.027V0L12 .014 11.986 0v.027l-1.29 1.291-.538-.539H2.035l-.638.692v1.885l.616.616h.72v5.31L.027 11.987H0L.014 12 0 12.014h.027l2.706 2.706v6.467l.907.523h2.322l1.857-1.904 4.166 4.166V24l.015-.014.014.014v-.028l2.51-2.509h.485c.111 0 .211-.07.25-.179l.146-.426c.028-.084.012-.172-.037-.239l1.462-1.462-.612 1.962c-.043.141.036.289.177.332.025.008.052.012.078.012h1.824c.106-.001.201-.064.243-.163l.165-.394c.025-.065.024-.138-.004-.203-.027-.065-.08-.116-.146-.142-.029-.012-.062-.019-.097-.02h-.075l.84-2.644h1.232l-1.016 3.221c-.043.141.036.289.176.332.025.008.052.012.079.012h2.002c.11 0 .207-.066.248-.17l.164-.428c.051-.138-.021-.29-.158-.341-.029-.011-.06-.017-.091-.017h-.145l1.131-3.673c.027-.082.012-.173-.039-.24l-.375-.504-.003-.005c-.051-.064-.127-.102-.209-.102h-1.436c-.071 0-.141.03-.19.081l-.4.439h-.624l-.042-.046 4.445-4.445H24L23.986 12l.014-.014zM9.838 21.139l1.579-4.509h-.501l.297-.304h1.659l-1.563 4.555h.623l-.079.258H9.838zm3.695-7.516l.15.151-.269.922-.225.226h-.969l-.181-.181.311-.871.288-.247h.895zM5.59 20.829H3.877l-.262-.15V3.091H2.379l-.1-.1V1.815l.143-.154h7.371l.213.214v1.108l-.142.173H8.785v8.688l8.807-8.688h-2.086l-.175-.188V1.805l.121-.111h7.49l.132.133v1.07L12.979 13.25h-.373c-.015-.001-.028 0-.042.001l-.02.003c-.045.01-.086.03-.119.06l-.343.295-.004.003c-.033.031-.059.069-.073.111l-.296.83-6.119 6.276zm14.768-3.952l.474-.519h1.334l.309.415-1.265 4.107h.493l-.08.209H19.84l1.124-3.564h-2.015l-1.077 3.391h.424l-.073.174h-1.605l1.107-3.548h-2.096l-1.062 3.339h.436l-.072.209H13.27l1.514-4.46H14.198l.091-.271h1.65l.519.537h.906l.491-.554h1.061l.489.535h.953z"/></svg></span><span class="sp">Vim</span></span>
+<span class="skill-pill" title="Go"><span class="pill-ic" style="--c:#5dd0e0;background:color-mix(in srgb,#5dd0e0 16%,transparent);color:#5dd0e0"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></svg></span><span class="sp">Go</span></span>
+<span class="skill-pill" title="Julia"><span class="pill-ic" style="--c:#8a7ab5;background:color-mix(in srgb,#8a7ab5 16%,transparent);color:#8a7ab5"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M11.138 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zm6.431-11.138a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zM24 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0z"/></svg></span><span class="sp">Julia</span></span>
+<span class="skill-pill" title="Elixir"><span class="pill-ic" style="--c:#8a5bb0;background:color-mix(in srgb,#8a5bb0 16%,transparent);color:#8a5bb0"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M19.793 16.575c0 3.752-2.927 7.426-7.743 7.426-5.249 0-7.843-3.71-7.843-8.29 0-5.21 3.892-12.952 8-15.647a.397.397 0 0 1 .61.371 9.716 9.716 0 0 0 1.694 6.518c.522.795 1.092 1.478 1.763 2.352.94 1.227 1.637 1.906 2.644 3.842l.015.028a7.107 7.107 0 0 1 .86 3.4z"/></svg></span><span class="sp">Elixir</span></span>
+<span class="skill-pill" title="TypeScript"><span class="pill-ic" style="--c:#3178c6;background:color-mix(in srgb,#3178c6 16%,transparent);color:#3178c6"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg></span><span class="sp">TypeScript</span></span>
+<span class="skill-pill" title="Bash"><span class="pill-ic" style="--c:#4eaa25;background:color-mix(in srgb,#4eaa25 16%,transparent);color:#4eaa25"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M21.038,4.9l-7.577-4.498C13.009,0.134,12.505,0,12,0c-0.505,0-1.009,0.134-1.462,0.403L2.961,4.9 C2.057,5.437,1.5,6.429,1.5,7.503v8.995c0,1.073,0.557,2.066,1.462,2.603l7.577,4.497C10.991,23.866,11.495,24,12,24 c0.505,0,1.009-0.134,1.461-0.402l7.577-4.497c0.904-0.537,1.462-1.529,1.462-2.603V7.503C22.5,6.429,21.943,5.437,21.038,4.9z M15.17,18.946l0.013,0.646c0.001,0.078-0.05,0.167-0.111,0.198l-0.383,0.22c-0.061,0.031-0.111-0.007-0.112-0.085L14.57,19.29 c-0.328,0.136-0.66,0.169-0.872,0.084c-0.04-0.016-0.057-0.075-0.041-0.142l0.139-0.584c0.011-0.046,0.036-0.092,0.069-0.121 c0.012-0.011,0.024-0.02,0.036-0.026c0.022-0.011,0.043-0.014,0.062-0.006c0.229,0.077,0.521,0.041,0.802-0.101 c0.357-0.181,0.596-0.545,0.592-0.907c-0.003-0.328-0.181-0.465-0.613-0.468c-0.55,0.001-1.064-0.107-1.072-0.917 c-0.007-0.667,0.34-1.361,0.889-1.8l-0.007-0.652c-0.001-0.08,0.048-0.168,0.111-0.2l0.37-0.236 c0.061-0.031,0.111,0.007,0.112,0.087l0.006,0.653c0.273-0.109,0.511-0.138,0.726-0.088c0.047,0.012,0.067,0.076,0.048,0.151 l-0.144,0.578c-0.011,0.044-0.036,0.088-0.065,0.116c-0.012,0.012-0.025,0.021-0.038,0.028c-0.019,0.01-0.038,0.013-0.057,0.009 c-0.098-0.022-0.332-0.073-0.699,0.113c-0.385,0.195-0.52,0.53-0.517,0.778c0.003,0.297,0.155,0.387,0.681,0.396 c0.7,0.012,1.003,0.318,1.01,1.023C16.105,17.747,15.736,18.491,15.17,18.946z M19.143,17.859c0,0.06-0.008,0.116-0.058,0.145 l-1.916,1.164c-0.05,0.029-0.09,0.004-0.09-0.056v-0.494c0-0.06,0.037-0.093,0.087-0.122l1.887-1.129 c0.05-0.029,0.09-0.004,0.09,0.056V17.859z M20.459,6.797l-7.168,4.427c-0.894,0.523-1.553,1.109-1.553,2.187v8.833 c0,0.645,0.26,1.063,0.66,1.184c-0.131,0.023-0.264,0.039-0.398,0.039c-0.42,0-0.833-0.114-1.197-0.33L3.226,18.64 c-0.741-0.44-1.201-1.261-1.201-2.142V7.503c0-0.881,0.46-1.702,1.201-2.142l7.577-4.498c0.363-0.216,0.777-0.33,1.197-0.33 c0.419,0,0.833,0.114,1.197,0.33l7.577,4.498c0.624,0.371,1.046,1.013,1.164,1.732C21.686,6.557,21.12,6.411,20.459,6.797z"/></svg></span><span class="sp">Bash</span></span>
+<span class="skill-pill" title="CMake"><span class="pill-ic" style="--c:#3aa7c9;background:color-mix(in srgb,#3aa7c9 16%,transparent);color:#3aa7c9"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M11.769.066L.067 23.206l12.76-10.843zM23.207 23.934L7.471 17.587 0 23.934zM24 23.736L12.298.463l1.719 19.24zM12.893 12.959l-5.025 4.298 5.62 2.248z"/></svg></span><span class="sp">CMake</span></span>
+<span class="skill-pill" title="Docker"><span class="pill-ic" style="--c:#2496ed;background:color-mix(in srgb,#2496ed 16%,transparent);color:#2496ed"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg></span><span class="sp">Docker</span></span>
+<span class="skill-pill" title="Zig"><span class="pill-ic" style="--c:#e7a84b;background:color-mix(in srgb,#e7a84b 16%,transparent);color:#e7a84b"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></svg></span><span class="sp">Zig</span></span>
+
+    </div></div>
+<div class="mq-row"><div class="mq-track mq-a">
+    <span class="skill-pill" title="Wireshark"><span class="pill-ic" style="--c:#1679a7;background:color-mix(in srgb,#1679a7 16%,transparent);color:#1679a7"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"/></svg></span><span class="sp">Wireshark</span></span>
+<span class="skill-pill" title="OpenGL"><span class="pill-ic" style="--c:#5586a4;background:color-mix(in srgb,#5586a4 16%,transparent);color:#5586a4"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M7.921 11.382v.376h.009a.696.696 0 0 1 .362-.336c.165-.07.346-.105.543-.105.219 0 .411.039.574.118.163.079.298.185.406.319a1.4 1.4 0 0 1 .244.464c.055.175.082.361.082.558 0 .197-.027.383-.08.558a1.325 1.325 0 0 1-.241.459 1.126 1.126 0 0 1-.406.308 1.345 1.345 0 0 1-.568.113 1.457 1.457 0 0 1-.488-.091.984.984 0 0 1-.239-.132.722.722 0 0 1-.189-.207h-.009v1.432H7.45v-3.835h.471zm1.671.986a1.01 1.01 0 0 0-.159-.33.78.78 0 0 0-.274-.231.849.849 0 0 0-.392-.086c-.157 0-.29.03-.4.091a.783.783 0 0 0-.268.239.992.992 0 0 0-.151.335 1.577 1.577 0 0 0 .003.775.966.966 0 0 0 .156.335.785.785 0 0 0 .276.233c.113.059.25.088.411.088.161 0 .295-.03.402-.091a.744.744 0 0 0 .26-.241c.066-.1.113-.214.142-.343.029-.129.044-.261.044-.397a1.343 1.343 0 0 0-.05-.377zm2.951 1.611c-.213.157-.48.236-.803.236a1.5 1.5 0 0 1-.591-.107 1.17 1.17 0 0 1-.421-.301 1.272 1.272 0 0 1-.256-.461 2.157 2.157 0 0 1-.096-.585c0-.211.033-.404.099-.579.066-.175.159-.327.278-.456a1.25 1.25 0 0 1 .424-.3c.163-.072.342-.107.537-.107.253 0 .463.051.63.153.167.102.301.232.402.39.101.158.171.33.209.516.039.186.054.364.047.532h-2.127c-.004.121.011.237.044.345a.779.779 0 0 0 .159.289.778.778 0 0 0 .28.201c.113.05.247.075.401.075a.826.826 0 0 0 .486-.134.654.654 0 0 0 .25-.408h.462c-.064.31-.201.544-.414.701zm-.114-1.78a.792.792 0 0 0-.743-.477.827.827 0 0 0-.326.062.737.737 0 0 0-.249.169.81.81 0 0 0-.164.249.926.926 0 0 0-.071.302h1.628a.93.93 0 0 0-.075-.305zm1.327-.817v.44h.009c.195-.337.504-.505.928-.505.188 0 .344.025.469.075.125.05.226.12.304.21.077.09.132.196.163.32s.047.261.047.411v1.827h-.471v-1.879a.546.546 0 0 0-.154-.408.582.582 0 0 0-.424-.15.978.978 0 0 0-.372.065.696.696 0 0 0-.262.183.785.785 0 0 0-.157.276 1.096 1.096 0 0 0-.052.346v1.568h-.471v-2.777h.443zm5.174 2.747a1.67 1.67 0 0 1-.644.131c-.342 0-.649-.058-.922-.174a1.976 1.976 0 0 1-.691-.48 2.112 2.112 0 0 1-.431-.719c-.1-.275-.15-.572-.15-.89 0-.326.05-.629.15-.909.1-.279.243-.523.43-.731.187-.208.417-.371.69-.49a2.3 2.3 0 0 1 .922-.177c.229 0 .451.034.665.101.215.068.408.167.581.297a1.6 1.6 0 0 1 .634 1.144h-.937c-.058-.244-.171-.427-.338-.55a1 1 0 0 0-.606-.183c-.221 0-.408.042-.563.125s-.279.196-.375.337a1.444 1.444 0 0 0-.209.48 2.327 2.327 0 0 0 0 1.092c.044.173.114.329.21.468.096.139.221.25.375.333.154.084.342.125.563.125.325 0 .577-.08.754-.241.177-.16.281-.393.31-.698h-.987v-.717h1.872v2.358h-.623l-.1-.495a1.44 1.44 0 0 1-.58.463zM21.825 9.8v3.55H24v.809h-3.154V9.8h.979zM3.801 13.98c.053.03.107.059.164.085.267.124.578.186.933.186.355 0 .666-.062.933-.186s.491-.292.67-.503c.179-.211.314-.454.404-.728.09-.274.135-.56.135-.856 0-.297-.045-.582-.135-.856a2.135 2.135 0 0 0-.404-.728 1.966 1.966 0 0 0-.67-.506 2.17 2.17 0 0 0-.933-.189c-.355 0-.666.063-.933.189l-.03.015c1.425-1.199 4.034-2.001 7.017-2.001 2.512 0 4.765.516 6.263 1.412-1.635-1.501-4.566-2.555-7.918-2.556C4.162 6.757 0 9.103 0 11.999c0 2.895 4.161 5.243 9.294 5.244 3.338.001 6.262-1.051 7.901-2.541-1.498.89-3.741 1.397-6.244 1.397-3.078-.001-5.759-.856-7.15-2.119zm.395-3.638c.196-.104.43-.156.702-.156.272 0 .506.052.702.156.196.104.357.241.483.412.125.171.217.363.276.577a2.43 2.43 0 0 1 0 1.3c-.059.214-.15.406-.276.576a1.393 1.393 0 0 1-.483.412c-.197.104-.43.155-.702.155a1.49 1.49 0 0 1-.702-.155 1.402 1.402 0 0 1-.483-.412 1.765 1.765 0 0 1-.276-.576 2.43 2.43 0 0 1 0-1.3 1.74 1.74 0 0 1 .276-.577c.125-.171.286-.308.483-.412z"/></svg></span><span class="sp">OpenGL</span></span>
+<span class="skill-pill" title="OSDev"><span class="pill-ic" style="--c:#58a6ff;background:color-mix(in srgb,#58a6ff 16%,transparent);color:#58a6ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l5 4-5 4M10 14h9"/></svg></span><span class="sp">OSDev</span></span>
+<span class="skill-pill" title="Reverse Engineering"><span class="pill-ic" style="--c:#3fd0d0;background:color-mix(in srgb,#3fd0d0 16%,transparent);color:#3fd0d0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M9 8V6a3 3 0 0 1 6 0v2M9 8a3 3 0 0 0-3 3v2h12v-2a3 3 0 0 0-3-3M6 13v4a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-4"/></svg></span><span class="sp">Reverse Engineering</span></span>
+<span class="skill-pill" title="Virtualización"><span class="pill-ic" style="--c:#7fbf7f;background:color-mix(in srgb,#7fbf7f 16%,transparent);color:#7fbf7f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4zM4 8v8l8 4 8-4V8"/></svg></span><span class="sp" data-i18n="skvirt">Virtualización</span></span>
+<span class="skill-pill" title="TCP/IP y Redes"><span class="pill-ic" style="--c:#e3b341;background:color-mix(in srgb,#e3b341 16%,transparent);color:#e3b341"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span><span class="sp" data-i18n="sknet">TCP/IP y Redes</span></span>
+<span class="skill-pill" title="Análisis de binarios"><span class="pill-ic" style="--c:#b8a3e0;background:color-mix(in srgb,#b8a3e0 16%,transparent);color:#b8a3e0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l4 4v12H8zM12 4v4h4"/><path d="M11 12v3M13 12v3" stroke-linecap="round"/></svg></span><span class="sp" data-i18n="skbin">Análisis de binarios</span></span>
+<span class="skill-pill" title="CTF / Seguridad"><span class="pill-ic" style="--c:#e5534b;background:color-mix(in srgb,#e5534b 16%,transparent);color:#e5534b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span><span class="sp" data-i18n="skctf">CTF / Seguridad</span></span>
+<span class="skill-pill" title="Sistemas de archivos (EXT2)"><span class="pill-ic" style="--c:#8fa1b8;background:color-mix(in srgb,#8fa1b8 16%,transparent);color:#8fa1b8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="sp" data-i18n="skfs">Sistemas de archivos (EXT2)</span></span>
+    <span class="skill-pill" title="Wireshark"><span class="pill-ic" style="--c:#1679a7;background:color-mix(in srgb,#1679a7 16%,transparent);color:#1679a7"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""m2.95 0c-1.62 0-2.95 1.32-2.95 2.95v18.1c0 1.63 1.32 2.95 2.95 2.95h18.1c1.62 0 2.95-1.32 2.95-2.95v-18.1c-.00024-1.63-1.32-2.95-2.95-2.95zm0 1.09h18.1c1.04 0 1.85.818 1.85 1.86v14h-5.27c-.335-.796-2.57-6.47.283-10.9a.516.517 0 0 0-.443-.794c-5.24.0827-8.2 3.19-9.74 6.21-1.35 2.64-1.63 4.91-1.69 5.53h-4.95v-14c0-1.04.817-1.86 1.85-1.86zm13.6 5.24c-2.62 5.24.248 11.4.248 11.4a.516.517 0 0 0 .469.301h5.62v3.05c0 1.04-.817 1.86-1.85 1.86h-18.1c-1.04 0-1.85-.818-1.85-1.86v-3.05h5.39a.516.517 0 0 0 .514-.477s.226-2.8 1.66-5.62c1.34-2.62 3.67-5.17 7.91-5.57z"/></svg></span><span class="sp">Wireshark</span></span>
+<span class="skill-pill" title="OpenGL"><span class="pill-ic" style="--c:#5586a4;background:color-mix(in srgb,#5586a4 16%,transparent);color:#5586a4"><svg viewBox="0 0 24 24" fill="currentColor"><path d=""M7.921 11.382v.376h.009a.696.696 0 0 1 .362-.336c.165-.07.346-.105.543-.105.219 0 .411.039.574.118.163.079.298.185.406.319a1.4 1.4 0 0 1 .244.464c.055.175.082.361.082.558 0 .197-.027.383-.08.558a1.325 1.325 0 0 1-.241.459 1.126 1.126 0 0 1-.406.308 1.345 1.345 0 0 1-.568.113 1.457 1.457 0 0 1-.488-.091.984.984 0 0 1-.239-.132.722.722 0 0 1-.189-.207h-.009v1.432H7.45v-3.835h.471zm1.671.986a1.01 1.01 0 0 0-.159-.33.78.78 0 0 0-.274-.231.849.849 0 0 0-.392-.086c-.157 0-.29.03-.4.091a.783.783 0 0 0-.268.239.992.992 0 0 0-.151.335 1.577 1.577 0 0 0 .003.775.966.966 0 0 0 .156.335.785.785 0 0 0 .276.233c.113.059.25.088.411.088.161 0 .295-.03.402-.091a.744.744 0 0 0 .26-.241c.066-.1.113-.214.142-.343.029-.129.044-.261.044-.397a1.343 1.343 0 0 0-.05-.377zm2.951 1.611c-.213.157-.48.236-.803.236a1.5 1.5 0 0 1-.591-.107 1.17 1.17 0 0 1-.421-.301 1.272 1.272 0 0 1-.256-.461 2.157 2.157 0 0 1-.096-.585c0-.211.033-.404.099-.579.066-.175.159-.327.278-.456a1.25 1.25 0 0 1 .424-.3c.163-.072.342-.107.537-.107.253 0 .463.051.63.153.167.102.301.232.402.39.101.158.171.33.209.516.039.186.054.364.047.532h-2.127c-.004.121.011.237.044.345a.779.779 0 0 0 .159.289.778.778 0 0 0 .28.201c.113.05.247.075.401.075a.826.826 0 0 0 .486-.134.654.654 0 0 0 .25-.408h.462c-.064.31-.201.544-.414.701zm-.114-1.78a.792.792 0 0 0-.743-.477.827.827 0 0 0-.326.062.737.737 0 0 0-.249.169.81.81 0 0 0-.164.249.926.926 0 0 0-.071.302h1.628a.93.93 0 0 0-.075-.305zm1.327-.817v.44h.009c.195-.337.504-.505.928-.505.188 0 .344.025.469.075.125.05.226.12.304.21.077.09.132.196.163.32s.047.261.047.411v1.827h-.471v-1.879a.546.546 0 0 0-.154-.408.582.582 0 0 0-.424-.15.978.978 0 0 0-.372.065.696.696 0 0 0-.262.183.785.785 0 0 0-.157.276 1.096 1.096 0 0 0-.052.346v1.568h-.471v-2.777h.443zm5.174 2.747a1.67 1.67 0 0 1-.644.131c-.342 0-.649-.058-.922-.174a1.976 1.976 0 0 1-.691-.48 2.112 2.112 0 0 1-.431-.719c-.1-.275-.15-.572-.15-.89 0-.326.05-.629.15-.909.1-.279.243-.523.43-.731.187-.208.417-.371.69-.49a2.3 2.3 0 0 1 .922-.177c.229 0 .451.034.665.101.215.068.408.167.581.297a1.6 1.6 0 0 1 .634 1.144h-.937c-.058-.244-.171-.427-.338-.55a1 1 0 0 0-.606-.183c-.221 0-.408.042-.563.125s-.279.196-.375.337a1.444 1.444 0 0 0-.209.48 2.327 2.327 0 0 0 0 1.092c.044.173.114.329.21.468.096.139.221.25.375.333.154.084.342.125.563.125.325 0 .577-.08.754-.241.177-.16.281-.393.31-.698h-.987v-.717h1.872v2.358h-.623l-.1-.495a1.44 1.44 0 0 1-.58.463zM21.825 9.8v3.55H24v.809h-3.154V9.8h.979zM3.801 13.98c.053.03.107.059.164.085.267.124.578.186.933.186.355 0 .666-.062.933-.186s.491-.292.67-.503c.179-.211.314-.454.404-.728.09-.274.135-.56.135-.856 0-.297-.045-.582-.135-.856a2.135 2.135 0 0 0-.404-.728 1.966 1.966 0 0 0-.67-.506 2.17 2.17 0 0 0-.933-.189c-.355 0-.666.063-.933.189l-.03.015c1.425-1.199 4.034-2.001 7.017-2.001 2.512 0 4.765.516 6.263 1.412-1.635-1.501-4.566-2.555-7.918-2.556C4.162 6.757 0 9.103 0 11.999c0 2.895 4.161 5.243 9.294 5.244 3.338.001 6.262-1.051 7.901-2.541-1.498.89-3.741 1.397-6.244 1.397-3.078-.001-5.759-.856-7.15-2.119zm.395-3.638c.196-.104.43-.156.702-.156.272 0 .506.052.702.156.196.104.357.241.483.412.125.171.217.363.276.577a2.43 2.43 0 0 1 0 1.3c-.059.214-.15.406-.276.576a1.393 1.393 0 0 1-.483.412c-.197.104-.43.155-.702.155a1.49 1.49 0 0 1-.702-.155 1.402 1.402 0 0 1-.483-.412 1.765 1.765 0 0 1-.276-.576 2.43 2.43 0 0 1 0-1.3 1.74 1.74 0 0 1 .276-.577c.125-.171.286-.308.483-.412z"/></svg></span><span class="sp">OpenGL</span></span>
+<span class="skill-pill" title="OSDev"><span class="pill-ic" style="--c:#58a6ff;background:color-mix(in srgb,#58a6ff 16%,transparent);color:#58a6ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l5 4-5 4M10 14h9"/></svg></span><span class="sp">OSDev</span></span>
+<span class="skill-pill" title="Reverse Engineering"><span class="pill-ic" style="--c:#3fd0d0;background:color-mix(in srgb,#3fd0d0 16%,transparent);color:#3fd0d0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M9 8V6a3 3 0 0 1 6 0v2M9 8a3 3 0 0 0-3 3v2h12v-2a3 3 0 0 0-3-3M6 13v4a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-4"/></svg></span><span class="sp">Reverse Engineering</span></span>
+<span class="skill-pill" title="Virtualización"><span class="pill-ic" style="--c:#7fbf7f;background:color-mix(in srgb,#7fbf7f 16%,transparent);color:#7fbf7f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4zM4 8v8l8 4 8-4V8"/></svg></span><span class="sp" data-i18n="skvirt">Virtualización</span></span>
+<span class="skill-pill" title="TCP/IP y Redes"><span class="pill-ic" style="--c:#e3b341;background:color-mix(in srgb,#e3b341 16%,transparent);color:#e3b341"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span><span class="sp" data-i18n="sknet">TCP/IP y Redes</span></span>
+<span class="skill-pill" title="Análisis de binarios"><span class="pill-ic" style="--c:#b8a3e0;background:color-mix(in srgb,#b8a3e0 16%,transparent);color:#b8a3e0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l4 4v12H8zM12 4v4h4"/><path d="M11 12v3M13 12v3" stroke-linecap="round"/></svg></span><span class="sp" data-i18n="skbin">Análisis de binarios</span></span>
+<span class="skill-pill" title="CTF / Seguridad"><span class="pill-ic" style="--c:#e5534b;background:color-mix(in srgb,#e5534b 16%,transparent);color:#e5534b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span><span class="sp" data-i18n="skctf">CTF / Seguridad</span></span>
+<span class="skill-pill" title="Sistemas de archivos (EXT2)"><span class="pill-ic" style="--c:#8fa1b8;background:color-mix(in srgb,#8fa1b8 16%,transparent);color:#8fa1b8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="sp" data-i18n="skfs">Sistemas de archivos (EXT2)</span></span>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="reveal" id="experiencia"><div class="container">
+  <h2 class="sec-title" data-i18n="tExp">Experiencia</h2>
+  <div class="exp-list">
+    <div class="exp">
+      <h3 data-i18n="exp0r">Desarrollador de Sistemas y Bajo Nivel</h3>
+      <span class="exp-meta" data-i18n="exp0d">Autodidacta · Open Source · 2022 – actualidad</span>
+      <p class="exp-desc" data-i18n="exp0">Kernels x86_64, compositor gráfico, pila TCP/IP, runtimes MoE en C++20 y virtualización en Windows, desarrollados en público en GitHub.</p>
+    </div>
+    <div class="exp">
+      <h3 data-i18n="exp1r">Soporte Técnico y Atención al Cliente</h3>
+      <span class="exp-meta" data-i18n="exp1d">Dynos · Puertollano · ago 2024 – oct 2025</span>
+      <p class="exp-desc" data-i18n="exp1">Atención al usuario final, resolución de incidencias y soporte técnico en entorno híbrido.</p>
+    </div>
+    <div class="exp">
+      <h3 data-i18n="exp2r">Inspector de Control de Calidad</h3>
+      <span class="exp-meta" data-i18n="exp2d">MEISA · Puertollano · ago 2023 – jul 2024</span>
+      <p class="exp-desc" data-i18n="exp2">Inspección de calidad y revisión de documentación técnica en producción.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="reveal" id="formacion"><div class="container">
+  <h2 class="sec-title" data-i18n="tForm">Formación</h2>
+  <div class="exp-list">
+    <div class="exp"><h3 data-i18n="form0">Técnico Superior en Desarrollo de Aplicaciones Web (DAW)</h3></div>
+    <div class="exp"><h3 data-i18n="form1">Técnico en Sistemas Microinformáticos y Redes (SMR)</h3></div>
+  </div>
+</div></section>
+
+<section class="reveal" id="notas"><div class="container">
+  <h2 class="sec-title" data-i18n="tNotes">Notas Técnicas</h2>
+  <div class="grid">
+<article class="card note reveal" data-note="0">
+  <div class="banner"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519"/>
+<text x="34" y="34" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8b949e">compositor  +  net stack  (nyx-os)</text>
+<rect x="50" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="128" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="154" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="180" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="70" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="50" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="128" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="154" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="180" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="92" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="50" y="114" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="114" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="114" width="22" height="18" rx="2" fill="#173040" stroke="#39c5cf" stroke-width="1"/>
+<rect x="128" y="114" width="22" height="18" rx="2" fill="#173040" stroke="#39c5cf" stroke-width="1"/>
+<rect x="154" y="114" width="22" height="18" rx="2" fill="#173040" stroke="#39c5cf" stroke-width="1"/>
+<rect x="180" y="114" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="114" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="50" y="136" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="136" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="136" width="22" height="18" rx="2" fill="#173040" stroke="#39c5cf" stroke-width="1"/>
+<rect x="128" y="136" width="22" height="18" rx="2" fill="#173040" stroke="#39c5cf" stroke-width="1"/>
+<rect x="154" y="136" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="180" y="136" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="136" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="50" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="128" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="154" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="180" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="158" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="50" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="76" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="102" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="128" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="154" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="180" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="206" y="180" width="22" height="18" rx="2" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<line x1="320" y1="60" x2="320" y2="240" stroke="#2a303a" stroke-width="1" opacity="0.6"/>
+<text x="120" y="288" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8b949e">framebuffer / dirty-rects</text>
+<rect x="560" y="70" width="150" height="34" rx="4" fill="#13161c" stroke="#39c5cf" stroke-width="1"/>
+<text x="574" y="91" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#39c5cf">APP</text>
+<rect x="560" y="116" width="150" height="34" rx="4" fill="#13161c" stroke="#39c5cf" stroke-width="1"/>
+<text x="574" y="137" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#39c5cf">TCP</text>
+<rect x="560" y="162" width="150" height="34" rx="4" fill="#13161c" stroke="#39c5cf" stroke-width="1"/>
+<text x="574" y="183" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#39c5cf">IP</text>
+<rect x="560" y="208" width="150" height="34" rx="4" fill="#13161c" stroke="#39c5cf" stroke-width="1"/>
+<text x="574" y="229" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#39c5cf">ETH</text>
+<text x="635" y="278" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8b949e">packets</text></svg></div>
+  <div class="card-body">
+    <div class="meta"><span>2026-11-02</span><span>OSDev</span></div>
+    <h3 data-i18n="n0t">Compositor gráfico y pila TCP/IP desde cero en un kernel x86_64</h3>
+    <a class="action" data-i18n="read">Ver nota</a>
+  </div>
+</article>
+<article class="card note reveal" data-note="1">
+  <div class="banner"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519"/>
+<text x="34" y="34" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8b949e">windows  ·  sessions / window stations</text>
+<rect x="90" y="60" width="240" height="180" rx="8" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="106" y="82" width="160" height="96" rx="4" fill="#13161c" stroke="#30363d" stroke-width="1"/>
+<rect x="106" y="186" width="208" height="30" rx="0" fill="#121519"/>
+<text x="190" y="205" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#58a6ff">SESSION 1</text>
+<rect x="290" y="188" width="8" height="8" rx="2" fill="#58a6ff"/>
+<rect x="130" y="250" width="160" height="5" rx="0" fill="#2a303a"/>
+<rect x="420" y="60" width="240" height="180" rx="8" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<rect x="436" y="82" width="160" height="96" rx="4" fill="#13161c" stroke="#30363d" stroke-width="1"/>
+<rect x="436" y="186" width="208" height="30" rx="0" fill="#121519"/>
+<text x="520" y="205" font-family="'JetBrains Mono',Consolas,monospace" font-size="10" fill="#39c5cf">SESSION 2</text>
+<rect x="620" y="188" width="8" height="8" rx="2" fill="#39c5cf"/>
+<rect x="460" y="250" width="160" height="5" rx="0" fill="#2a303a"/></svg></div>
+  <div class="card-body">
+    <div class="meta"><span>2026-09-15</span><span>Windows</span></div>
+    <h3 data-i18n="n1t">Aislamiento de sesiones y escritorios compartidos en Windows con C++</h3>
+    <a class="action" data-i18n="read">Ver nota</a>
+  </div>
+</article>
+<article class="card note reveal" data-note="2">
+  <div class="banner"><svg preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320">
+<rect x="0" y="0" width="800" height="320" rx="0" fill="#121519"/>
+<text x="34" y="34" font-family="'JetBrains Mono',Consolas,monospace" font-size="11" fill="#8b949e">c++20  ·  gguf / quantization</text>
+<rect x="40" y="62" width="720" height="26" rx="5" fill="#1b2027" stroke="#2a303a" stroke-width="1"/>
+<text x="56" y="79" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8b949e">gguf  header  ·  metadata + tensors</text>
+<rect x="58" y="243" width="82" height="25" rx="2" fill="#0f3a33"/>
+<rect x="58" y="221" width="82" height="19" rx="2" fill="#1f5c3c"/>
+<rect x="58" y="204" width="82" height="14" rx="2" fill="#0f3a33"/>
+<rect x="58" y="179" width="82" height="22" rx="2" fill="#1f5c3c"/>
+<rect x="58" y="163" width="82" height="13" rx="2" fill="#0f3a33"/>
+<rect x="58" y="144" width="82" height="16" rx="2" fill="#1f5c3c"/>
+<rect x="58" y="128" width="82" height="13" rx="2" fill="#16322c"/>
+<rect x="56" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="152" y="249" width="82" height="19" rx="2" fill="#1f5c3c"/>
+<rect x="152" y="225" width="82" height="21" rx="2" fill="#16322c"/>
+<rect x="152" y="197" width="82" height="25" rx="2" fill="#16322c"/>
+<rect x="152" y="182" width="82" height="12" rx="2" fill="#16322c"/>
+<rect x="152" y="164" width="82" height="15" rx="2" fill="#1f5c3c"/>
+<rect x="152" y="140" width="82" height="21" rx="2" fill="#16322c"/>
+<rect x="152" y="113" width="82" height="24" rx="2" fill="#0f3a33"/>
+<rect x="150" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="246" y="249" width="82" height="19" rx="2" fill="#1f5c3c"/>
+<rect x="246" y="226" width="82" height="20" rx="2" fill="#1f5c3c"/>
+<rect x="246" y="201" width="82" height="22" rx="2" fill="#3fb950"/>
+<rect x="246" y="179" width="82" height="19" rx="2" fill="#16322c"/>
+<rect x="246" y="154" width="82" height="22" rx="2" fill="#16322c"/>
+<rect x="246" y="132" width="82" height="19" rx="2" fill="#3fb950"/>
+<rect x="244" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="340" y="248" width="82" height="20" rx="2" fill="#16322c"/>
+<rect x="340" y="222" width="82" height="23" rx="2" fill="#3fb950"/>
+<rect x="340" y="202" width="82" height="17" rx="2" fill="#1f5c3c"/>
+<rect x="340" y="179" width="82" height="20" rx="2" fill="#3fb950"/>
+<rect x="340" y="164" width="82" height="12" rx="2" fill="#16322c"/>
+<rect x="340" y="140" width="82" height="21" rx="2" fill="#16322c"/>
+<rect x="340" y="119" width="82" height="18" rx="2" fill="#16322c"/>
+<rect x="338" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="434" y="250" width="82" height="18" rx="2" fill="#16322c"/>
+<rect x="434" y="235" width="82" height="12" rx="2" fill="#16322c"/>
+<rect x="434" y="217" width="82" height="15" rx="2" fill="#1f5c3c"/>
+<rect x="434" y="188" width="82" height="26" rx="2" fill="#16322c"/>
+<rect x="434" y="166" width="82" height="19" rx="2" fill="#0f3a33"/>
+<rect x="434" y="140" width="82" height="23" rx="2" fill="#0f3a33"/>
+<rect x="432" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="528" y="255" width="82" height="13" rx="2" fill="#1f5c3c"/>
+<rect x="528" y="228" width="82" height="24" rx="2" fill="#3fb950"/>
+<rect x="528" y="208" width="82" height="17" rx="2" fill="#16322c"/>
+<rect x="528" y="189" width="82" height="16" rx="2" fill="#3fb950"/>
+<rect x="528" y="174" width="82" height="12" rx="2" fill="#0f3a33"/>
+<rect x="528" y="147" width="82" height="24" rx="2" fill="#16322c"/>
+<rect x="528" y="130" width="82" height="14" rx="2" fill="#1f5c3c"/>
+<rect x="526" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<rect x="622" y="256" width="82" height="12" rx="2" fill="#16322c"/>
+<rect x="622" y="234" width="82" height="19" rx="2" fill="#0f3a33"/>
+<rect x="622" y="217" width="82" height="14" rx="2" fill="#1f5c3c"/>
+<rect x="622" y="195" width="82" height="19" rx="2" fill="#1f5c3c"/>
+<rect x="620" y="144" width="86" height="1" rx="0" fill="#3a414a"/>
+<text x="58" y="176" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#8b949e">tensor  layers  (quantized)</text>
+<rect x="560" y="240" width="180" height="34" rx="5" fill="#13161c" stroke="#39c5cf" stroke-width="1"/>
+<text x="576" y="261" font-family="'JetBrains Mono',Consolas,monospace" font-size="9" fill="#39c5cf">exec  on  hot path</text></svg></div>
+  <div class="card-body">
+    <div class="meta"><span>2026-07-20</span><span>C++20</span></div>
+    <h3 data-i18n="n2t">Anatomía de un runtime GGUF en C++20 para modelos Mixture-of-Experts</h3>
+    <a class="action" data-i18n="read">Ver nota</a>
+  </div>
+</article></div>
+</div></section>
+
+<section class="reveal" id="sobre"><div class="container">
+  <h2 class="sec-title" data-i18n="tAbout">Sobre mí</h2>
+  <div class="about">
+    <img class="avatar" src="assets/avatar.jpg" alt="Alejandro Pardo Puerto (kazah)" loading="lazy">
+    <p><span data-i18n="ab1">Soy Alejandro Pardo Puerto, técnico superior en Desarrollo de Aplicaciones Web (DAW) y técnico en Sistemas Microinformáticos y Redes (SMR), en Puertollano, España.</span></p>
+    <p><span data-i18n="ab2">Me dedico a programar a bajo nivel y entender cómo funcionan las máquinas por dentro: desde el arranque UEFI y la gestión de memoria de mi propio kernel x86_64 (<b>nyx-os</b>) hasta herramientas de virtualización en Windows y runtimes en C++20.</span></p>
+    <p><span data-i18n="ab3">Busco mi primera oportunidad profesional en remoto: desarrollo de sistemas / C++ / Rust, ciberseguridad o soporte técnico.</span></p>
+    <a class="btn cv" href="/cv.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8Z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+      <span data-i18n="cv">Descargar CV (PDF)</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="reveal" id="contacto"><div class="container">
+  <h2 class="sec-title" data-i18n="tCont">Contacto</h2>
+  <p class="contact-note" data-i18n="contNote">Disponible para trabajo 100% remoto. Escríbeme o conéctate:</p>
+  <div class="contact-grid">
+    <button class="contact-item copy-email"><b data-i18n="emAddr">contacto@kazah.dev</b><span class="mono">email</span></button><a class="contact-item" href="https://www.linkedin.com/in/alejandro-pardo-puerto-b01011370" target="_blank" rel="noopener"><b>LinkedIn</b><span class="mono">in</span></a>
+    <a class="contact-item" href="https://github.com/kazah-png" target="_blank" rel="noopener"><b>GitHub</b><span class="mono">gh</span></a>
+  </div>
+</div></section>
+
+<footer><div class="container">
+  <div class="footer-line">
+    <span class="wn">kazah.dev</span> —
+    <span data-i18n="nav.p">Proyectos</span> · <span data-i18n="nav.n">Notas</span> · <span data-i18n="nav.s">Skills</span> ·
+    <a href="https://github.com/kazah-png" target="_blank" rel="noopener">GitHub</a> ·
+    <button class="copy-btn copy-email" data-i18n="emAddr">contacto@kazah.dev</button>
+  </div>
+  <p class="footer-sub" data-i18n="foot">© 2026 Alejandro Pardo Puerto (kazah) · Sistemas, Bajo Nivel &amp; Infraestructura</p>
+</div></footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><div class="modal-meta" id="modalMeta"></div><div class="modal-title" id="modalTitle"></div></div>
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+var NOTES=[
+ {meta:{es:'2026-11-02 · OSDev · Redes',en:'2026-11-02 · OSDev · Networking'},
+  title:{es:'Compositor gráfico y pila TCP/IP desde cero en un kernel x86_64',en:'A graphics compositor and TCP/IP stack from scratch for an x86_64 kernel'},
+  body:{es:['En nyx-os no hay librería estándar ni framebuffer listo: todo arranca de dos interrupciones, IRQ0 (temporizador) e IRQ1 (teclado). A partir de ahí se construye el compositor y, después, la pila de red.','El compositor usa doble buffer con dirty-rects: cada ventana pinta sobre su superficie y el compositor mezcla solo las regiones modificadas. El texto sale de un renderizador de glifos sobre fuente PCF.','La pila TCP/IP empezó con una e1000 virtual: primero ARP, luego ICMP, y TCP completo con la máquina de estados de la RFC 793.','La lección principal: entender a nivel de bit lo que cada dirección de memoria hace vuelve el resto trivial.']
+  ,en:['There is no standard library or ready framebuffer in nyx-os: everything starts from two interrupts, IRQ0 (timer) and IRQ1 (keyboard). From there the compositor and later the network stack are built.','The compositor uses a double-buffer with dirty rects: each window paints its own surface and the compositor blits only changed regions. Text comes from a glyph renderer over a PCF font.','The TCP/IP stack started with a virtual e1000: first ARP, then ICMP, and full TCP with the RFC 793 state machine.','The key lesson: understanding at the bit level what each memory address does makes everything else trivial.']}},
+ {meta:{es:'2026-09-15 · Windows · C++',en:'2026-09-15 · Windows · C++'},
+  title:{es:'Aislamiento de sesiones y escritorios compartidos en Windows con C++',en:'Session isolation and shared desktops in Windows with C++'},
+  body:{es:['RETSAR responde a: cómo ejecutar varios escritorios Windows completos en un solo equipo, aislados entre sí.','La base es el modelo de sesiones y window stations de Windows: cada una con su propio espacio de objetos y su desktop.','La parte difícil es la consola nativa: dibujar la ventana de una sesión hija dentro de la del host, re-enrutando el input con AttachConsole y mensajes redirigidos.','El multiseat físico está en desarrollo; el aislamiento de sesiones ya está resuelto y probado.']
+  ,en:['RETSAR answers: how to run several full Windows desktops on one machine, isolated from each other.','The foundation is Windows sessions and window stations: each with its own object space and desktop.','The hard part is the native console: drawing a child session window inside the host, re-routing input with AttachConsole and redirected window messages.','Physical multiseat is in development; the session isolation is already solved and tested.']}},
+ {meta:{es:'2026-07-20 · C++20 · Rendimiento',en:'2026-07-20 · C++20 · Performance'},
+  title:{es:'Anatomía de un runtime GGUF en C++20 para modelos Mixture-of-Experts',en:'Anatomy of a GGUF runtime in C++20 for Mixture-of-Experts models'},
+  body:{es:['GGUF es el formato del ecosistema llama.cpp: un header binario con metadata y tensores cuantizados, que en C++20 se inspeccionan con parsers type-safe y constexpr.','prometheus-60b es un MoE de 60B con 3.5B activos por token: el hot path hace routing sparse y computa solo sobre los expertos elegidos.','El runtime expone una API en C y usa span, constexpr y SIMD para mantener el rendimiento.','El cuello de botella es la carga y cuantización de pesos, así que trabajo en un loader paralelo que satura el ancho de banda de memoria.']
+  ,en:['GGUF is llama.cpp ecosystem format: a binary header with metadata and quantized tensors, inspected in C++20 with type-safe parsers and constexpr.','prometheus-60b is a 60B MoE with 3.5B active per token: the hot path does sparse routing and computes only over chosen experts.','The runtime exposes a C API and uses span, constexpr and SIMD to keep performance.','The bottleneck is loading and quantizing weights, so I am working on a parallel loader that saturates memory bandwidth.']}}
+];
+var i18n={
+ 'nav.p':{es:'Proyectos',en:'Projects'},'nav.n':{es:'Notas Técnicas',en:'Notes'},'nav.s':{es:'Skills',en:'Skills'},'nav.a':{es:'Sobre mí',en:'About'},
+ 'contact':{es:'Contacto',en:'Contact'},'status':{es:'Disponible para trabajo 100% remoto (España / Europa)',en:'Open to full-time remote work (Spain / Europe)'},
+ 'roleA':{es:'@kazah · Sistemas, Bajo Nivel & Infraestructura',en:'@kazah · Systems, Low-Level & Infrastructure'},
+ 'btnP':{es:'Ver proyectos',en:'View projects'},'emAddr':{es:'contacto@kazah.dev',en:'contact@kazah.dev'},
+ 'tProj':{es:'Proyectos',en:'Projects'},'tNotes':{es:'Notas Técnicas',en:'Notes'},'tSkills':{es:'Skills',en:'Skills'},'tAbout':{es:'Sobre mí',en:'About'},
+ 'pinned':{es:'Destacado',en:'Pinned'},'code':{es:'Ver código',en:'View source'},'read':{es:'Ver nota',en:'Read'},
+ 'nyx':{es:'Kernel x86_64 higher-half escrito desde cero: multitarea preventiva, compositor gráfico, pila de red TCP/IP, sistema de archivos EXT2 y ejecución de binarios ELF en espacio de usuario.',en:'An x86_64 higher-half kernel from scratch: preemptive multitasking, graphics compositor, TCP/IP stack, EXT2 filesystem and userspace ELF execution.'},
+ 'retsar':{es:'Escritorios Windows de propósito general en hardware compartido: consola nativa y sesiones hijo aisladas con Windows Internals en C++.',en:'General-purpose Windows desktops on shared hardware: native console and isolated child sessions with C++ Windows Internals.'},
+ 'prom':{es:'Motor de razonamiento y programación agéntica con Sparse MoE (60.47B / 3.51B activos) y runtime GGUF en C++20.',en:'Agentic reasoning and programming engine with Sparse MoE (60.47B / 3.51B active) and a GGUF runtime in C++20.'},
+ 'xpider':{es:'Runtime experimental de investigación para binarios x86-64 y formato PE.',en:'Experimental research runtime for x86-64 binaries and the PE format.'},
+ 'athanor':{es:'Infraestructura de descubrimiento matemático autónomo con verificación formal en Lean 4 (Rust).',en:'Autonomous mathematical discovery infrastructure with formal verification in Lean 4 (Rust).'},
+ 'sigma':{es:'Laboratorio formalmente verificado en Agda sobre modelos no convencionales de computación.',en:'Formally verified laboratory in Agda for unconventional models of computation.'},
+ 'n0t':{es:'Compositor gráfico y pila TCP/IP desde cero en un kernel x86_64',en:'A graphics compositor and TCP/IP stack from scratch for an x86_64 kernel'},
+ 'n1t':{es:'Aislamiento de sesiones y escritorios compartidos en Windows con C++',en:'Session isolation and shared desktops in Windows with C++'},
+ 'n2t':{es:'Anatomía de un runtime GGUF en C++20 para modelos Mixture-of-Experts',en:'Anatomy of a GGUF runtime in C++20 for Mixture-of-Experts models'},
+ 'ab1':{es:'Soy Alejandro Pardo Puerto, técnico superior en Desarrollo de Aplicaciones Web (DAW) y técnico en Sistemas Microinformáticos y Redes (SMR), en Puertollano, España.',en:'I am Alejandro Pardo Puerto, a Higher Technician in Web Applications Development (DAW) and a Systems Microcomputers and Networks technician (SMR), based in Puertollano, Spain.'},
+ 'ab2':{es:'Me dedico a programar a bajo nivel y entender cómo funcionan las máquinas por dentro: desde el arranque UEFI y la gestión de memoria de mi propio kernel x86_64 (nyx-os) hasta herramientas de virtualización en Windows y runtimes en C++20.',en:'I code at a low level and understand how machines work inside: from UEFI boot and memory management of my own x86_64 kernel (nyx-os) to Windows virtualization tooling and C++20 runtimes.'},
+ 'ab3':{es:'Busco mi primera oportunidad profesional en remoto: desarrollo de sistemas / C++ / Rust, ciberseguridad o soporte técnico.',en:'I am looking for my first remote professional opportunity: systems / C++ / Rust development, cybersecurity or technical support.'},
+ 'cv':{es:'Descargar CV (PDF)',en:'Download CV (PDF)'},
+ 'tMore':{es:'Otros proyectos',en:'Other projects'},
+ 'rubiks':{es:'Plataforma de investigación computacional autónoma del Cubo de Rubik: teoría de grupos, búsqueda, resolución en dos fases y verificación formal.',en:'Computational research platform for the Rubik Cube: group theory, search, two-phase solving and formal verification.'},
+ 'lattice':{es:'Criptografía post-cuántica no_std en Rust: ML-KEM y ML-DSA (FIPS 203/204) junto a un prover zk-STARK con credenciales anónimas.',en:'no_std Rust post-quantum crypto: ML-KEM and ML-DSA (FIPS 203/204) plus a zk-STARK prover with anonymous credentials.'},
+ 'resonance':{es:'Solver FDTD acústico 2D/3D y sintetizador polifónico de modelado físico en C++20, con AVX2/NEON y audio sin bloqueos.',en:'2D/3D FDTD acoustic solver and polyphonic physical-modelling synth in C++20, with AVX2/NEON and lock-free audio.'},
+ 'helios':{es:'Path tracer espectral Monte-Carlo acoplado a un solver de fluidos Navier-Stokes 3D, en Rust + WGSL.',en:'Spectral Monte-Carlo path tracer coupled to a 3D Eulerian Navier-Stokes fluid solver — Rust + WGSL.'},
+ 'kinetix':{es:'Odometría visual-inercial SLAM (SO(3)/SE(3)) y control predictivo iLQR de 6-DoF, implementados desde cero en Julia.',en:'Lie-group visual-inertial SLAM (SO(3)/SE(3)) and 6-DoF iLQR MPC, from scratch in Julia.'},
+ 'beam':{es:'Consenso tolerante a fallos bizantinos (N=3f+1, quórum 2f+1) sobre el BEAM.',en:'Byzantine fault-tolerant consensus (N=3f+1, quorum 2f+1) on the BEAM.'},
+ 'foldx':{es:'Motor de dinámica molecular all-atom y plegamiento de proteínas escrito desde cero en Rust (AMBER, RATTLE, DSSP).',en:'All-atom molecular dynamics and protein folding engine from scratch in Rust (AMBER, RATTLE, DSSP).'},
+ 'aegis':{es:'Micro-hipervisor bare-metal x86_64 verificada formalmente (Lean 4) sobre Intel VT-x con EPT de 4 niveles.',en:'Formally verified (Lean 4) bare-metal x86_64 Type-1 micro-hypervisor on Intel VT-x with 4-level EPT.'},
+ 'redsquad':{es:'Framework de orquestación de red-team agéntico en Go, con gate de reglas de engagement y dashboard en vivo.',en:'Agentic red-team orchestration framework in Go with an RoE gate and live dashboard.'},
+ 
+ 'nav.e':{es:'Experiencia',en:'Experience'},
+ 'tExp':{es:'Experiencia',en:'Experience'},'tForm':{es:'Formación',en:'Education'},'tCont':{es:'Contacto',en:'Contact'},
+ 'exp0r':{es:'Desarrollador de Sistemas y Bajo Nivel',en:'Systems and Low-Level Developer'},
+ 'exp0d':{es:'Autodidacta · Open Source · 2022 – actualidad',en:'Self-taught · Open Source · 2022 – present'},
+ 'exp0':{es:'Kernels x86_64, compositor gráfico, pila TCP/IP, runtimes MoE en C++20 y virtualización en Windows, desarrollados en público en GitHub.',en:'x86_64 kernels, graphics compositor, TCP/IP stack, MoE runtimes in C++20 and Windows virtualization, all built in public on GitHub.'},
+ 'exp1r':{es:'Soporte Técnico y Atención al Cliente',en:'Technical Support and Customer Service'},
+ 'exp1d':{es:'Dynos · Puertollano · ago 2024 – oct 2025',en:'Dynos · Puertollano · Aug 2024 – Oct 2025'},
+ 'exp1':{es:'Atención al usuario final, resolución de incidencias y soporte técnico en entorno híbrido.',en:'End-user support, incident resolution and technical support in a hybrid environment.'},
+ 'exp2r':{es:'Inspector de Control de Calidad',en:'Quality Control Inspector'},
+ 'exp2d':{es:'MEISA · Puertollano · ago 2023 – jul 2024',en:'MEISA · Puertollano · Aug 2023 – Jul 2024'},
+ 'exp2':{es:'Inspección de calidad y revisión de documentación técnica en producción.',en:'Quality inspection and technical documentation review in production.'},
+ 'form0':{es:'Técnico Superior en Desarrollo de Aplicaciones Web (DAW)',en:'Higher Technician in Web Applications Development (DAW)'},
+ 'form1':{es:'Técnico en Sistemas Microinformáticos y Redes (SMR)',en:'Technician in Microcomputer Systems and Networks (SMR)'},
+ 'contNote':{es:'Disponible para trabajo 100% remoto. Escríbeme o conéctate:',en:'Available for full-time remote work. Email me or connect:'},
+
+ 'skvirt':{es:'Virtualización',en:'Virtualization'},
+ 'sknet':{es:'TCP/IP y Redes',en:'TCP/IP &amp; Networking'},
+ 'skbin':{es:'Análisis de binarios',en:'Binary analysis'},
+ 'skctf':{es:'CTF / Seguridad',en:'CTF / Security'},
+ 'skfs':{es:'Sistemas de archivos (EXT2)',en:'Filesystems (EXT2)'},
+ 'foot':{es:'© 2026 Alejandro Pardo Puerto (kazah) · Sistemas, Bajo Nivel & Infraestructura',en:'© 2026 Alejandro Pardo Puerto (kazah) · Systems, Low-Level & Infrastructure'}
+};
+var lang='es';
+function apply(l){
+ lang=l;document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;
+ document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});
+ document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(i18n[k])el.innerHTML=i18n[k][l];});
+ document.querySelectorAll('.copy-email').forEach(function(el){el.textContent=i18n.emAddr[l]});
+}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'))})});
+document.getElementById('burger').addEventListener('click',function(){document.querySelector('.nav-links').classList.toggle('open')});
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.nav-links').classList.remove('open')})});
+// copy email + toast
+var toast=document.getElementById('toast'),tt;
+function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},2000)}
+function copyEmail(){var e=i18n.emAddr[lang];var done=function(m){show(m)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(e).then(function(){show(lang==='es'?'Copiado: '+e:'Copied: '+e)}).catch(function(){fallback(e)})}else fallback(e)}
+function fallback(e){var t=document.createElement('textarea');t.value=e;t.style.position='fixed';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(t);show(lang==='es'?'Copiado: '+e:'Copied: '+e)}
+document.querySelectorAll('.copy-email').forEach(function(b){b.addEventListener('click',copyEmail)});
+// modal
+var modal=document.getElementById('modal'),mT=document.getElementById('modalTitle'),mM=document.getElementById('modalMeta'),mB=document.getElementById('modalBody');
+document.querySelectorAll('.note').forEach(function(card){card.addEventListener('click',function(){
+ var n=NOTES[+card.getAttribute('data-note')];mT.textContent=n.title[lang];mM.textContent=n.meta[lang];mB.innerHTML=n.body[lang].map(function(p){return '<p>'+p+'</p>'}).join('');modal.classList.add('open');document.body.style.overflow='hidden';})});
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+apply('es');
+</script>
+
+<div class="pref-panel" id="prefPanel">
+  <div class="pref-title">Personalizar</div>
+  <div class="pref-group">
+    <div class="pref-label">Color de acento</div>
+    <div class="swatch-row" id="swatches">
+      <button data-accent="#5899ff" class="sw" style="background:#5899ff" title="Azul"></button>
+      <button data-accent="#2fb3a8" class="sw" style="background:#2fb3a8" title="Cian"></button>
+      <button data-accent="#38c172" class="sw" style="background:#38c172" title="Verde"></button>
+      <button data-accent="#e3b341" class="sw" style="background:#e3b341" title="Ámbar"></button>
+      <button data-accent="#bc8cff" class="sw" style="background:#bc8cff" title="Púrpura"></button>
+      <button data-accent="#e5534b" class="sw" style="background:#e5534b" title="Rojo"></button>
+    </div>
+  </div>
+  <div class="pref-group">
+    <div class="pref-label">Apariencia</div>
+    <div class="theme-row" id="themeRow"><span id="themeRowLabel">Tema oscuro</span></div>
+  </div>
+</div>
+
+
+
+<script>
+function shade(hex,f){var n=parseInt(hex.slice(1),16);var r=n>>16,g=n>>8&255,b=n&255;
+ r=Math.max(0,Math.min(255,Math.round(r+(255-r)*f)));g=Math.max(0,Math.min(255,Math.round(g+(255-g)*f)));b=Math.max(0,Math.min(255,Math.round(b+(255-b)*f)));
+ return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);}
+var root=document.documentElement;
+function setAccent(c){root.style.setProperty('--blue',c);root.style.setProperty('--blue-hover',shade(c,.55));
+ document.querySelectorAll('.sw').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-accent')===c)});localStorage.setItem('kazah.accent',c);}
+function setTheme(t){root.setAttribute('data-theme',t);var moon=document.getElementById('themeIcon');
+ moon.innerHTML=t==='dark'?'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>':'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+ var lab=document.getElementById('themeRowLabel');if(lab)lab.textContent=t==='dark'?'Tema oscuro':'Tema claro';
+ localStorage.setItem('kazah.theme',t);}
+var savedT=localStorage.getItem('kazah.theme'),savedA=localStorage.getItem('kazah.accent');
+setTheme((savedT||'dark')==='dark'?'dark':'light'); if(savedA)setAccent(savedA);
+document.getElementById('themeToggle').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+document.getElementById('prefsBtn').addEventListener('click',function(){document.getElementById('prefPanel').classList.toggle('open')});
+document.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){setAccent(b.getAttribute('data-accent'))})});
+document.getElementById('themeRow').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
+document.addEventListener('click',function(e){if(!e.target.closest('#prefPanel')&&!e.target.closest('#prefsBtn'))document.getElementById('prefPanel').classList.remove('open')});
+</script>
+
+
+
+<script>
+(function(){function v(e){e.classList.add('visible')}
+ if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(v);return}
+ var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){v(e.target);io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});})();
+</script>
+
+</body></html>
